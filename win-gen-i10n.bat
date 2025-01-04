@@ -14,6 +14,22 @@ if %errorlevel% neq 0 (
   echo Error code: %errorlevel%
 )
 
+echo Generating Events Localizations
+call flutter gen-l10n ^
+  --arb-dir assets/localization/events ^
+  --no-nullable-getter ^
+  --output-class EventsLocalizations ^
+  --output-localization-file events_localizations.dart ^
+  --preferred-supported-locales en ^
+  --template-arb-file events_en.arb ^
+  --untranslated-messages-file i18n_untranslated_events.json ^
+  --use-escaping
+if %errorlevel% neq 0 (
+  echo Error generating events l10n
+  echo Error code: %errorlevel%
+  exit /b 1
+)
+
 echo Generating Location Localizations
 call flutter gen-l10n ^
   --arb-dir assets/localization/locations ^

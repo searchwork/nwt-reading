@@ -9,6 +9,17 @@ flutter gen-l10n \
   || { echo "Error generating app l10n"; exit 1; }
 
 flutter gen-l10n \
+  --arb-dir assets/localization/events \
+  --no-nullable-getter \
+  --output-class EventsLocalizations \
+  --output-localization-file events_localizations.dart \
+  --preferred-supported-locales en \
+  --template-arb-file events_en.arb \
+  --untranslated-messages-file i18n_untranslated_events.json \
+  --use-escaping \
+  || { echo "Error generating events l10n"; exit 1; }
+
+flutter gen-l10n \
   --arb-dir assets/localization/locations \
   --no-nullable-getter \
   --output-class LocationsLocalizations \

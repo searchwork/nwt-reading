@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/bible_languages/entities/bible_languages.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/entities/plan.dart';
-import 'package:nwt_reading/src/schedules/entities/events.dart';
 import 'package:nwt_reading/src/schedules/entities/locations.dart';
 import 'package:nwt_reading/src/schedules/entities/schedule.dart';
 import 'package:nwt_reading/src/schedules/presentations/event_widget.dart';
@@ -24,7 +23,6 @@ class SectionWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final events = ref.watch(eventsProvider).valueOrNull;
     final locations = ref.watch(locationsProvider).valueOrNull;
     final plan = ref.watch(planProviderFamily(planId));
     final planNotifier = ref.read(planProviderFamily(planId).notifier);
@@ -110,9 +108,7 @@ class SectionWidget extends ConsumerWidget {
               ),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ...section.events
-                    .map((eventKey) => events?.events[eventKey] != null
-                        ? EventWidget(eventKey, events!.events[eventKey]!)
-                        : null)
+                    .map((eventKey) => EventWidget(eventKey))
                     .toList()
                     .whereType<Widget>()
               ]),

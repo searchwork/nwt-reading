@@ -12,14 +12,12 @@ import 'package:nwt_reading/src/plans/entities/plan.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
 import 'package:nwt_reading/src/plans/presentations/plan_card.dart';
 import 'package:nwt_reading/src/plans/repositories/plans_repository.dart';
-import 'package:nwt_reading/src/schedules/entities/events.dart';
 import 'package:nwt_reading/src/schedules/entities/locations.dart';
 import 'package:nwt_reading/src/schedules/entities/schedule.dart';
 import 'package:nwt_reading/src/schedules/entities/schedules.dart';
 import 'package:nwt_reading/src/schedules/presentations/day_card.dart';
 import 'package:nwt_reading/src/schedules/presentations/event_widget.dart';
 import 'package:nwt_reading/src/schedules/presentations/locations_widget.dart';
-import 'package:nwt_reading/src/schedules/repositories/events_repository.dart';
 import 'package:nwt_reading/src/schedules/repositories/locations_repository.dart';
 import 'package:nwt_reading/src/schedules/repositories/schedules_repository.dart';
 import 'package:nwt_reading/src/settings/repositories/settings_repository.dart';
@@ -48,7 +46,6 @@ void main() async {
 
     expect(await providerContainer.read(bibleLanguagesProvider.future),
         isA<BibleLanguages>());
-    expect(await providerContainer.read(eventsProvider.future), isA<Events>());
     expect(await providerContainer.read(locationsProvider.future),
         isA<Locations>());
     expect(
@@ -62,7 +59,6 @@ void main() async {
 
     for (ProviderBase<Object?> provider in [
       bibleLanguagesRepositoryProvider,
-      eventsRepositoryProvider,
       locationsRepositoryProvider,
       plansRepositoryProvider,
       schedulesRepositoryProvider,

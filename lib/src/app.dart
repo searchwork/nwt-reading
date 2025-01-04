@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_gen/gen_l10n/events_localizations.dart';
 import 'package:flutter_gen/gen_l10n/locations_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
@@ -22,7 +23,8 @@ class App extends ConsumerWidget {
         restorationScopeId: 'app',
         localizationsDelegates: [
           ...AppLocalizations.localizationsDelegates,
-          LocationsLocalizations.delegate
+          EventsLocalizations.delegate,
+          LocationsLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         onGenerateTitle: (BuildContext context) => context.loc.appTitle,
