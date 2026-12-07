@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+set -e
+
+msg_file="$1"
+first_line=$(head -n 1 "$msg_file")
+
+case "$first_line" in
+  Merge\ *|Revert\ *|squash!\ *|fixup!\ *)
+    exit 0
+    ;;
+esac
+
+if ! printf '%s\n' "$first_line" | grep -Eq '^(feat|fix|chore|docs|refactor|test|build|ci|perf|style|revert)(\([^)]+\))?(!)?: .+'; then
+  echo "ERROR: Commit message must follow Conventional Commits (e.g. 'fix(domain): ...' or 'chore: ...')." >&2
+  echo "Got: $first_line" >&2
+  exit 1
+fi
