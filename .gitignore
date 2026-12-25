@@ -34,6 +34,7 @@ i18n_untranslated*.json
 .pub/
 /build/
 /coverage/
+lib/generated/gen_l10n
 
 # Symbolication related
 app.*.symbols

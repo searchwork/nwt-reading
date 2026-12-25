@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_gen/gen_l10n/locations_localizations.dart';
+import 'package:nwt_reading/generated/gen_l10n/locations_localizations.dart';
 
 extension LocalizedBuildContext on BuildContext {
   LocationsLocalizations get locationsLoc => LocationsLocalizations.of(this);
