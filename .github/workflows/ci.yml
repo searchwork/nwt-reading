@@ -35,6 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Add Android cmdline-tools to PATH
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
       - run: avdmanager list
       - uses: subosito/flutter-action@v2
         with:
@@ -84,8 +86,8 @@ jobs:
         run: xcrun xctrace list devices
       - name: Start simulator
         run: |
-          UDID=$(xcrun xctrace list devices | grep "^iPhone 16 Simulator (18.6)" | awk '{gsub(/[()]/,""); print $NF}')
-          echo $UDID
+          UDID=$(xcrun xctrace list devices | grep -E '^iPhone [0-9]+ Simulator \([^+]+\) \([0-9A-F-]+\)$' | tail -n 1 | awk '{gsub(/[()]/,""); print $NF}')
+          echo "$UDID"
           xcrun simctl boot "${UDID:?No Simulator with this name found}"
 
       - uses: actions/checkout@v4
