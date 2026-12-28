@@ -33,23 +33,24 @@ Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). By contri
 
 ## Commit Message Guidelines
 
-- Use clear and concise commit messages.
+- Use clear and concise commit messages following [Conventional Commits](https://www.conventionalcommits.org/).
 - Use the following format:
 
     ```text
-    <scope>: <subject>
+    <type>(<scope>): <subject>
 
     <body>
 
     <footer>
     ```
 
-  - **scope:** The scope of the change (e.g., `plans`, `schedules`, `assets/repositories`, `integration_test`).
+  - **type:** The kind of change (e.g., `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`).
+  - **scope:** (Optional) The scope of the change (e.g., `plans`, `schedules`, `flutter`, `assets/repositories`, `integration_test`).
   - **subject:** A short description of the change. Use the present tense ("add feature" not "added feature"). Use the imperative mood ("move asset to..." not "moves asset to...").
   - **body:** (Optional) A longer description of the change.
   - **footer:** (Optional) Any relevant information, such as issue numbers or breaking changes.
 
-    Example: `assets/repositories: update bible_languages`
+    Example: `chore(assets): update bible_languages`
 
 ## Pull Requests
 
