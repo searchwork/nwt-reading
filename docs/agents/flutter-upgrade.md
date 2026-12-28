@@ -113,7 +113,7 @@ When resolving conflicts after `git cherry-pick --no-commit`, preserve all `main
 - `macos/Runner/Info.plist`:
   - Keep `LSApplicationCategoryType = public.app-category.reference`.
 - `macos/Runner.xcodeproj/project.pbxproj`:
-  - Keep `DEVELOPMENT_TEAM = WB8KT8XJVK` where configured (`Runner` Debug/Release and `RunnerTests`).
+  - Keep `DEVELOPMENT_TEAM = WB8KT8XJVK` where configured (`Runner` Profile/Release and `RunnerTests`).
   - Keep `MACOSX_DEPLOYMENT_TARGET = 10.14` (unless the new Flutter SDK or plugins require raising it).
   - Keep `PRODUCT_BUNDLE_IDENTIFIER = org.searchwork.nwtReading.RunnerTests` for `RunnerTests`.
 - `macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme`:
