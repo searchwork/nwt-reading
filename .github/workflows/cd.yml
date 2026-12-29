@@ -2,6 +2,8 @@ name: CD
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v[0-9]+\.[0-9]+\.[0-9]+'
 
@@ -9,7 +11,7 @@ jobs:
   deploy-web:
     name: Deploy to Firebase Hosting
     runs-on: ubuntu-latest
-    if: github.event.base_ref == 'refs/heads/main'
+    if: startsWith(github.ref, 'refs/tags/v') && github.event.base_ref == 'refs/heads/main'
 
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +31,7 @@ jobs:
   deploy-windows:
     name: Deploy to Microsoft Store
     runs-on: windows-latest
-    if: github.event.base_ref == 'refs/heads/main'
+    if: startsWith(github.ref, 'refs/tags/v') && github.event.base_ref == 'refs/heads/main'
 
     steps:
       - uses: actions/checkout@v4
@@ -56,3 +58,46 @@ jobs:
 
       - name: Publish MSIX to the Microsoft Store
         run: msstore publish -v
+
+  deploy-android:
+    name: Deploy to Google Play
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || (startsWith(github.ref, 'refs/tags/v') && github.event.base_ref == 'refs/heads/main')
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+      - run: flutter --version
+      - run: flutter pub get
+      - run: ./scripts/gen_i10n.sh
+
+      - name: Configure Android signing properties
+        env:
+          ANDROID_STORE_KEY_PROPERTIES: |
+            ${{ secrets.ANDROID_STORE_KEY_PROPERTIES }}
+        run: echo -ne "$ANDROID_STORE_KEY_PROPERTIES" > android/key.properties
+
+      - name: Decode Android keystore
+        env:
+          GOOGLE_PLAYSTORE_JKS_BASE64: |
+            ${{ secrets.GOOGLE_PLAYSTORE_JKS_BASE64 }}
+        run: echo -ne "$GOOGLE_PLAYSTORE_JKS_BASE64" | base64 --decode > android/GooglePlaystore.jks
+
+      - name: Build Android App Bundle
+        run: flutter build appbundle --release --build-number=$((1000000 + GITHUB_RUN_NUMBER))
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: org.searchwork.nwtreading
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'internal' }}
+          status: completed
