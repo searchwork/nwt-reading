@@ -30,8 +30,8 @@ void main() {
     PackageInfo.setMockInitialValues(
       appName: 'NWT Reading',
       packageName: 'org.searchwork.nwt_reading',
-      version: '6.4.2',
-      buildNumber: '60402',
+      version: '6.4.3',
+      buildNumber: '60403',
       buildSignature: '',
     );
   });
@@ -56,6 +56,17 @@ void main() {
           .getTopLeft(find.byType(SegmentedButton<ThemeMode>))
           .dy;
       final zeroTopGap = zeroTopControlTop - zeroTopAppBarBottom;
+      final zeroGithubTileRect = tester.getRect(
+        find.byKey(const Key('contribute-on-github')),
+      );
+      final zeroCopyrightRect = tester.getRect(
+        find.byKey(const Key('copyright')),
+      );
+
+      // Zero-inset baseline spans the full viewport width and clears nothing at the bottom.
+      expect(zeroGithubTileRect.left, equals(0));
+      expect(zeroGithubTileRect.right, equals(viewportSize.width));
+      expect(zeroCopyrightRect.bottom, lessThanOrEqualTo(viewportSize.height));
 
       await tester.pumpWidget(
         _buildSettingsApp(size: viewportSize, padding: insets),
@@ -80,6 +91,11 @@ void main() {
         githubTileRect.right,
         lessThanOrEqualTo(viewportSize.width - insets.right),
       );
+      expect(copyrightRect.left, greaterThanOrEqualTo(insets.left));
+      expect(
+        copyrightRect.right,
+        lessThanOrEqualTo(viewportSize.width - insets.right),
+      );
 
       // Bottom version/copyright tile and body column clear the bottom inset.
       final bodyColumnRect = tester.getRect(find.byType(Column).first);
@@ -93,4 +109,42 @@ void main() {
       );
     },
   );
+
+  testWidgets('scrolls without overflow on compact landscape viewport', (
+    tester,
+  ) async {
+    const viewportSize = Size(800, 360);
+    const insets = EdgeInsets.only(top: 24, bottom: 34, left: 44, right: 24);
+
+    tester.view.physicalSize = viewportSize;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      _buildSettingsApp(size: viewportSize, padding: insets),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+
+    final scrollable = find.byType(Scrollable);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('copyright')),
+      200,
+      scrollable: scrollable,
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final copyrightRect = tester.getRect(find.byKey(const Key('copyright')));
+    expect(
+      copyrightRect.bottom,
+      lessThanOrEqualTo(viewportSize.height - insets.bottom),
+    );
+    expect(copyrightRect.left, greaterThanOrEqualTo(insets.left));
+    expect(
+      copyrightRect.right,
+      lessThanOrEqualTo(viewportSize.width - insets.right),
+    );
+  });
 }

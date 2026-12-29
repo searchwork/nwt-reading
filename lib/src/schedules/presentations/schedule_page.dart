@@ -145,13 +145,17 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
           children: [
             LinearProgressIndicator(value: progress),
             if (plan.lastDate == null && plan.bookmark.dayIndex == 0)
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Text(
-                  context.loc.schedulePageContinueNotice,
-                  key: const Key('continue-notice'),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
+              SafeArea(
+                top: false,
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Text(
+                    context.loc.schedulePageContinueNotice,
+                    key: const Key('continue-notice'),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ),
                 ),
               ),

@@ -27,6 +27,17 @@ const _testPlan = Plan(
   showLocations: false,
 );
 
+const _newPlan = Plan(
+  id: 'schedule-continue-notice-test-plan',
+  name: 'New Plan',
+  scheduleKey: _testScheduleKey,
+  language: 'en',
+  bookmark: Bookmark(dayIndex: 0, sectionIndex: 0),
+  withTargetDate: false,
+  showEvents: false,
+  showLocations: false,
+);
+
 const _dayCount = 30;
 
 final _testSchedule = Schedule([
@@ -48,7 +59,7 @@ final _testSchedule = Schedule([
 
 class _SeededPlansNotifier extends PlansNotifier {
   @override
-  Plans build() => Plans(const [_testPlan]);
+  Plans build() => Plans(const [_testPlan, _newPlan]);
 }
 
 class _SeededSchedulesNotifier extends IncompleteNotifier<Schedules> {
@@ -57,14 +68,18 @@ class _SeededSchedulesNotifier extends IncompleteNotifier<Schedules> {
       Schedules({_testScheduleKey: _testSchedule});
 }
 
-Widget _buildScheduleApp({required Size size, required EdgeInsets padding}) {
+Widget _buildScheduleApp({
+  required Size size,
+  required EdgeInsets padding,
+  String planId = 'schedule-safe-area-test-plan',
+}) {
   return ProviderScope(
     overrides: [
       plansProvider.overrideWith(_SeededPlansNotifier.new),
       schedulesProvider.overrideWith(_SeededSchedulesNotifier.new),
     ],
     child: MaterialApp(
-      key: ValueKey(padding),
+      key: ValueKey('$planId-$padding'),
       localizationsDelegates: [
         ...AppLocalizations.localizationsDelegates,
         LocationsLocalizations.delegate,
@@ -73,10 +88,14 @@ Widget _buildScheduleApp({required Size size, required EdgeInsets padding}) {
       onGenerateRoute: (routeSettings) => MaterialPageRoute<void>(
         settings: RouteSettings(
           name: SchedulePage.routeName,
-          arguments: _testPlan.id,
+          arguments: planId,
         ),
         builder: (context) => MediaQuery(
-          data: MediaQueryData(size: size, padding: padding),
+          data: MediaQueryData(
+            size: size,
+            padding: padding,
+            viewPadding: padding,
+          ),
           child: const SchedulePage(),
         ),
       ),
@@ -112,6 +131,18 @@ void main() {
 
       expect(zeroProgressTop, equals(zeroAppBarBottom));
 
+      final zeroScrollable = find.byType(Scrollable);
+      await tester.scrollUntilVisible(
+        find.byKey(lastDayKey),
+        300,
+        scrollable: zeroScrollable,
+      );
+      await tester.drag(zeroScrollable, const Offset(0, -1000));
+      await tester.pumpAndSettle();
+
+      final zeroLastDayRect = tester.getRect(find.byKey(lastDayKey));
+      expect(zeroLastDayRect.bottom, equals(viewportSize.height));
+
       // Now pump with non-zero Android 16 edge-to-edge insets.
       await tester.pumpWidget(
         _buildScheduleApp(size: viewportSize, padding: insets),
@@ -123,9 +154,16 @@ void main() {
           .getTopLeft(find.byType(LinearProgressIndicator))
           .dy;
       final centerDayRect = tester.getRect(find.byKey(centerDayKey));
+      final fabRect = tester.getRect(find.byType(FloatingActionButton));
 
       // Top inset stays in AppBar; no duplicate top padding below AppBar.
       expect(progressTop, equals(appBarBottom));
+
+      // FloatingActionButton clears the bottom inset.
+      expect(
+        fabRect.bottom,
+        lessThanOrEqualTo(viewportSize.height - insets.bottom),
+      );
 
       // Center sliver clears horizontal cutouts.
       expect(centerDayRect.left, equals(zeroCenterDayRect.left + insets.left));
@@ -163,4 +201,31 @@ void main() {
       expect(lastDayRect.bottom, equals(viewportSize.height - insets.bottom));
     },
   );
+
+  testWidgets('continue notice clears horizontal cutouts in landscape', (
+    tester,
+  ) async {
+    const viewportSize = Size(800, 360);
+    const insets = EdgeInsets.only(top: 24, left: 48, right: 32, bottom: 34);
+
+    tester.view.physicalSize = viewportSize;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      _buildScheduleApp(
+        size: viewportSize,
+        padding: insets,
+        planId: _newPlan.id,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final noticeRect = tester.getRect(find.byKey(const Key('continue-notice')));
+    expect(noticeRect.left, greaterThanOrEqualTo(insets.left + 20));
+    expect(
+      noticeRect.right,
+      lessThanOrEqualTo(viewportSize.width - insets.right - 20),
+    );
+  });
 }
