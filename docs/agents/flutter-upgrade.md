@@ -98,6 +98,8 @@ When resolving conflicts after `git cherry-pick --no-commit`, preserve all `main
 
 - `ios/Runner/Info.plist`:
   - Keep `CFBundleDisplayName` and `CFBundleName` as `NWT Reading`.
+- `ios/Runner/Base.lproj/Main.storyboard`:
+  - Keep `restorationIdentifier="nwtReading"` on `FlutterViewController`.
 - `ios/Runner.xcodeproj/project.pbxproj`:
   - Keep `PRODUCT_BUNDLE_IDENTIFIER = org.searchwork.nwtreading` for the `Runner` target (and `org.searchwork.nwtReading.RunnerTests` for `RunnerTests`).
   - Keep `DEVELOPMENT_TEAM = WB8KT8XJVK` on `Runner` build configurations.
