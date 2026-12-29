@@ -1,12 +1,13 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/entities/incomplete_notifier.dart';
 
 final eventsProvider =
     AsyncNotifierProvider<IncompleteNotifier<Events>, Events>(
-        IncompleteNotifier.new,
-        name: 'eventsProvider');
+      IncompleteNotifier.new,
+      name: 'eventsProvider',
+    );
 
 @immutable
 class Events {

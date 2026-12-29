@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/settings/stories/settings_story.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -20,8 +20,10 @@ void testGotItOnWhatsNew() {
     final seenWhatsNewVersion = (await SharedPreferences.getInstance())
         .getString(seenWhatsNewVersionPreferenceKey);
     expect(seenWhatsNewVersion, version);
-    expect(await providerContainer.read(settingsProvider.future),
-        Settings(themeMode: ThemeMode.system, seenWhatsNewVersion: version));
+    expect(
+      await providerContainer.read(settingsProvider.future),
+      Settings(themeMode: ThemeMode.system, seenWhatsNewVersion: version),
+    );
     expect(find.byKey(const Key('whats-new-dialog')), findsNothing);
 
     await tester.tap(find.byType(FloatingActionButton));

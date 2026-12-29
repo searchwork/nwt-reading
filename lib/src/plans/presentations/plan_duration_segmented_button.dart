@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/stories/plan_edit_story.dart';
@@ -21,20 +21,25 @@ class PlanDurationSegmentedButton extends ConsumerWidget {
         showSelectedIcon: false,
         segments: <ButtonSegment<ScheduleDuration>>[
           ButtonSegment<ScheduleDuration>(
-              value: ScheduleDuration.m3,
-              label: Text(context.loc.planEditPageMonthsLabel(3))),
+            value: ScheduleDuration.m3,
+            label: Text(context.loc.planEditPageMonthsLabel(3)),
+          ),
           ButtonSegment<ScheduleDuration>(
-              value: ScheduleDuration.m6,
-              label: Text(context.loc.planEditPageMonthsLabel(6))),
+            value: ScheduleDuration.m6,
+            label: Text(context.loc.planEditPageMonthsLabel(6)),
+          ),
           ButtonSegment<ScheduleDuration>(
-              value: ScheduleDuration.y1,
-              label: Text(context.loc.planEditPageYearsLabel(1))),
+            value: ScheduleDuration.y1,
+            label: Text(context.loc.planEditPageYearsLabel(1)),
+          ),
           ButtonSegment<ScheduleDuration>(
-              value: ScheduleDuration.y2,
-              label: Text(context.loc.planEditPageYearsLabel(2))),
+            value: ScheduleDuration.y2,
+            label: Text(context.loc.planEditPageYearsLabel(2)),
+          ),
           ButtonSegment<ScheduleDuration>(
-              value: ScheduleDuration.y4,
-              label: Text(context.loc.planEditPageYearsLabel(4))),
+            value: ScheduleDuration.y4,
+            label: Text(context.loc.planEditPageYearsLabel(4)),
+          ),
         ],
         selected: {plan.scheduleKey.duration},
         onSelectionChanged: (Set<ScheduleDuration> newSelection) {

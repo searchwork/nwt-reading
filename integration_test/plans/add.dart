@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,25 +16,30 @@ import '../settled_tester.dart';
 
 void testAddPlans() {
   testWidgets('Add new plans', (tester) async {
-    final providerContainer = await SettledTester(tester,
-            sharedPreferences: await getWhatsNewSeenPreference())
-        .providerContainer;
+    final providerContainer = await SettledTester(
+      tester,
+      sharedPreferences: await getWhatsNewSeenPreference(),
+    ).providerContainer;
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
 
-    BuildContext buildContext =
-        tester.firstElement(find.byKey(const Key('plan-name')));
-    TextFormField nameTextFormField =
-        tester.firstWidget(find.byKey(const Key('plan-name')));
-    String? planId =
-        (tester.firstWidget(find.byKey(const Key('plan-name-tile')))
-                as PlanNameTile)
-            .planId;
+    BuildContext buildContext = tester.firstElement(
+      find.byKey(const Key('plan-name')),
+    );
+    TextFormField nameTextFormField = tester.firstWidget(
+      find.byKey(const Key('plan-name')),
+    );
+    String? planId = (tester.firstWidget(
+      find.byKey(const Key('plan-name-tile')),
+    ) as PlanNameTile).planId;
     expect(
-        nameTextFormField.controller?.text,
-        getPlanName(buildContext,
-            providerContainer.read(planEditProviderFamily(planId))));
+      nameTextFormField.controller?.text,
+      getPlanName(
+        buildContext,
+        providerContainer.read(planEditProviderFamily(planId)),
+      ),
+    );
     expect(providerContainer.read(plansProvider).plans.length, 0);
     expect(find.byKey(const Key('target-status')), findsNothing);
 
@@ -60,23 +65,29 @@ void testAddPlans() {
     await tester.pumpAndSettle();
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
     await tester.tap(find.byIcon(Icons.menu_book));
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byType(SegmentedButton<ScheduleDuration>),
-            matching: find.byType(Text))
-        .last);
+            matching: find.byType(Text),
+          )
+          .last,
+    );
     await tester.pumpAndSettle();
 
     buildContext = tester.firstElement(find.byKey(const Key('plan-name')));
     nameTextFormField =
         tester.firstWidget(find.byKey(const Key('plan-name'))) as TextFormField;
-    planId = (tester.firstWidget(find.byKey(const Key('plan-name-tile')))
-            as PlanNameTile)
-        .planId;
+    planId = (tester.firstWidget(
+      find.byKey(const Key('plan-name-tile')),
+    ) as PlanNameTile).planId;
     expect(
-        nameTextFormField.controller?.text,
-        getPlanName(buildContext,
-            providerContainer.read(planEditProviderFamily(planId))));
+      nameTextFormField.controller?.text,
+      getPlanName(
+        buildContext,
+        providerContainer.read(planEditProviderFamily(planId)),
+      ),
+    );
 
     final firstBibleLanguageKey = providerContainer
         .read(bibleLanguagesProvider)
@@ -90,17 +101,22 @@ void testAddPlans() {
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
     await tester.tap(find.byIcon(Icons.edit_note));
     await tester.pumpAndSettle();
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byType(SegmentedButton<ScheduleDuration>),
-            matching: find.byType(Text))
-        .first);
+            matching: find.byType(Text),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('language')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-        find.byKey(Key('language-$firstBibleLanguageKey')), -500.0,
-        scrollable: find.byType(Scrollable).last);
+      find.byKey(Key('language-$firstBibleLanguageKey')),
+      -500.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('language-$firstBibleLanguageKey')));
     await tester.pumpAndSettle();

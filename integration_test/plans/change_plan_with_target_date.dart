@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
@@ -11,34 +11,41 @@ void testChangePlanWithTargetDate() {
     final providerContainer = await getDefaultProviderContainer(tester);
     await tester.tap(find.byType(PlanCard).first);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-74')),
-      -500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-74')), -500.0);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('date')), findsWidgets);
     expect(find.byKey(const Key('day-index')), findsNothing);
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-74')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
 
     final dayOfMonth = DateTime.now().day;
     expect(find.byKey(const Key('date')), findsWidgets);
     expect(find.byKey(const Key('day-index')), findsNothing);
-    expect((tester.firstWidget(find.byKey(const Key('date'))) as Text).data,
-        dayOfMonth.toString());
+    expect(
+      (tester.firstWidget(find.byKey(const Key('date'))) as Text).data,
+      dayOfMonth.toString(),
+    );
 
     await tester.scrollUntilVisible(
-        find.byKey(Key('day-${(74 - dayOfMonth).toString()}')), -200.0,
-        maxScrolls: 200);
+      find.byKey(Key('day-${(74 - dayOfMonth).toString()}')),
+      -200.0,
+      maxScrolls: 200,
+    );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('month')), -200.0,
-        maxScrolls: 200);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('month')),
+      -200.0,
+      maxScrolls: 200,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.edit));
     await tester.pumpAndSettle();
@@ -58,13 +65,16 @@ void testChangePlanWithTargetDate() {
     expect(find.byKey(const Key('date')), findsNothing);
     expect(find.byKey(const Key('day-index')), findsWidgets);
     expect(
-        (tester.firstWidget(find
-                .descendant(
-                    of: find.byKey(Key('day-${(74 - dayOfMonth).toString()}')),
-                    matching: find.byKey(const Key('day-index')))
-                .last) as Text)
-            .data,
-        (75 - dayOfMonth).toString());
+      (tester.firstWidget(
+        find
+            .descendant(
+              of: find.byKey(Key('day-${(74 - dayOfMonth).toString()}')),
+              matching: find.byKey(const Key('day-index')),
+            )
+            .last,
+      ) as Text).data,
+      (75 - dayOfMonth).toString(),
+    );
 
     await tester.tap(find.byIcon(Icons.edit));
     await tester.pumpAndSettle();

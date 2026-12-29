@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/presentations/plan_edit_dialog.dart';
@@ -27,8 +27,8 @@ class PlansPageState extends ConsumerState<PlansPage> {
   }
 
   void callWhatsNewDialog(BuildContext context) async {
-    final seenWhatsNewVersion =
-        (await ref.read(settingsProvider.future)).seenWhatsNewVersion;
+    final seenWhatsNewVersion = (await ref.read(settingsProvider.future))
+        .seenWhatsNewVersion;
 
     if (context.mounted) {
       showWhatsNewDialog(context, ref, seenWhatsNewVersion);
@@ -37,27 +37,25 @@ class PlansPageState extends ConsumerState<PlansPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: Text(context.loc.plansPageTitle),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.settings),
-              onPressed: () {
-                Navigator.restorablePushNamed(context, SettingsPage.routeName);
-              },
-            ),
-          ],
+    appBar: AppBar(
+      title: Text(context.loc.plansPageTitle),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.settings),
+          onPressed: () {
+            Navigator.restorablePushNamed(context, SettingsPage.routeName);
+          },
         ),
-        body: PlansGrid(
-          key: const Key('plans-grid'),
-        ),
-        floatingActionButton: FloatingActionButton(
-          tooltip: context.loc.plansPageAddPlanTooltip,
-          onPressed: () => showDialog<String>(
-            context: context,
-            builder: (BuildContext context) => PlanEditDialog(),
-          ),
-          child: const Icon(Icons.add),
-        ),
-      );
+      ],
+    ),
+    body: PlansGrid(key: const Key('plans-grid')),
+    floatingActionButton: FloatingActionButton(
+      tooltip: context.loc.plansPageAddPlanTooltip,
+      onPressed: () => showDialog<String>(
+        context: context,
+        builder: (BuildContext context) => PlanEditDialog(),
+      ),
+      child: const Icon(Icons.add),
+    ),
+  );
 }

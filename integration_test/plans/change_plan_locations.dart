@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
@@ -19,8 +19,10 @@ void testChangePlanLocations() {
     await tester.pumpAndSettle();
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
     await tester.scrollUntilVisible(
-        find.byKey(const Key('show-locations')), 50.0,
-        scrollable: find.byType(Scrollable).last);
+      find.byKey(const Key('show-locations')),
+      50.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('show-locations')));
     await tester.pumpAndSettle();
@@ -28,8 +30,11 @@ void testChangePlanLocations() {
     var plan = providerContainer.read(plansProvider).plans.first;
     expect(plan.showLocations, true);
 
-    await tester.scrollUntilVisible(find.byIcon(Icons.done), -50.0,
-        scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.done),
+      -50.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.done));
     await tester.pumpAndSettle();
@@ -42,14 +47,19 @@ void testChangePlanLocations() {
     await tester.pumpAndSettle();
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
     await tester.scrollUntilVisible(
-        find.byKey(const Key('show-locations')), 50.0,
-        scrollable: find.byType(Scrollable).last);
+      find.byKey(const Key('show-locations')),
+      50.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('show-locations')));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.byIcon(Icons.done), -50.0,
-        scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.done),
+      -50.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.done));
     await tester.pumpAndSettle();

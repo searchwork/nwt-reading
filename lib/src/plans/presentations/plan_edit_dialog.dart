@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/presentations/plan_duration_segmented_button.dart';
@@ -27,50 +27,56 @@ class PlanEditDialog extends ConsumerWidget {
     final isNewPlan = planId == null;
 
     return Dialog.fullscreen(
-        child: Form(
-      key: _formKey,
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Row(children: [
-              IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () {
-                    planEdit.reset();
-                    WidgetsBinding.instance
-                        .addPostFrameCallback((_) => Navigator.pop(context));
-                  }),
-              const Spacer(),
-              IconButton(
-                  icon: const Icon(Icons.done),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      planEdit.save();
-                      WidgetsBinding.instance
-                          .addPostFrameCallback((_) => Navigator.pop(context));
-                    }
-                  })
-            ]),
-            PlanNameTile(planId, key: const Key('plan-name-tile')),
-            const SizedBox(height: 20),
-            if (isNewPlan) ...[
-              PlanTypeSegmentedButton(planId),
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () {
+                      planEdit.reset();
+                      WidgetsBinding.instance.addPostFrameCallback(
+                        (_) => Navigator.pop(context),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.done),
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        planEdit.save();
+                        WidgetsBinding.instance.addPostFrameCallback(
+                          (_) => Navigator.pop(context),
+                        );
+                      }
+                    },
+                  ),
+                ],
+              ),
+              PlanNameTile(planId, key: const Key('plan-name-tile')),
               const SizedBox(height: 20),
-            ],
-            PlanDurationSegmentedButton(planId),
-            const SizedBox(height: 20),
-            PlanLanguageTile(planId),
-            PlanWithTargetDateTile(planId),
-            if (!isNewPlan &&
-                plan.withTargetDate &&
-                adjustedTargetDate != null &&
-                plan.targetDate != adjustedTargetDate)
-              PlanResetTargetDateTile(planId, adjustedTargetDate),
-            PlanShowEventsTile(planId),
-            PlanShowLocationsTile(planId),
-            const SizedBox(height: 20),
-            if (!isNewPlan)
-              ElevatedButton.icon(
+              if (isNewPlan) ...[
+                PlanTypeSegmentedButton(planId),
+                const SizedBox(height: 20),
+              ],
+              PlanDurationSegmentedButton(planId),
+              const SizedBox(height: 20),
+              PlanLanguageTile(planId),
+              PlanWithTargetDateTile(planId),
+              if (!isNewPlan &&
+                  plan.withTargetDate &&
+                  adjustedTargetDate != null &&
+                  plan.targetDate != adjustedTargetDate)
+                PlanResetTargetDateTile(planId, adjustedTargetDate),
+              PlanShowEventsTile(planId),
+              PlanShowLocationsTile(planId),
+              const SizedBox(height: 20),
+              if (!isNewPlan)
+                ElevatedButton.icon(
                   onPressed: () {
                     showDialog<String>(
                       context: context,
@@ -81,21 +87,29 @@ class PlanEditDialog extends ConsumerWidget {
                           TextButton(
                             key: const Key('reject-delete-plan'),
                             onPressed: () => Navigator.pop(context, 'Cancel'),
-                            child: Text(MaterialLocalizations.of(context)
-                                .cancelButtonLabel),
+                            child: Text(
+                              MaterialLocalizations.of(context)
+                                  .cancelButtonLabel,
+                            ),
                           ),
                           TextButton(
                             key: const Key('confirm-delete-plan'),
                             style: ButtonStyle(
-                                foregroundColor: WidgetStatePropertyAll<Color>(
-                                    Theme.of(context).colorScheme.error)),
+                              foregroundColor: WidgetStatePropertyAll<Color>(
+                                Theme.of(context).colorScheme.error,
+                              ),
+                            ),
                             onPressed: () {
                               planEdit.delete();
-                              Navigator.popUntil(context,
-                                  ModalRoute.withName(PlansPage.routeName));
+                              Navigator.popUntil(
+                                context,
+                                ModalRoute.withName(PlansPage.routeName),
+                              );
                             },
-                            child: Text(MaterialLocalizations.of(context)
-                                .deleteButtonTooltip),
+                            child: Text(
+                              MaterialLocalizations.of(context)
+                                  .deleteButtonTooltip,
+                            ),
                           ),
                         ],
                       ),
@@ -103,10 +117,13 @@ class PlanEditDialog extends ConsumerWidget {
                   },
                   icon: const Icon(Icons.delete),
                   label: Text(
-                      MaterialLocalizations.of(context).deleteButtonTooltip))
-          ],
+                    MaterialLocalizations.of(context).deleteButtonTooltip,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
-    ));
+    );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
@@ -7,7 +7,10 @@ import 'package:nwt_reading/src/settings/stories/settings_story.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 void showWhatsNewDialog(
-    BuildContext context, WidgetRef ref, String? seenWhatsNewVersion) async {
+  BuildContext context,
+  WidgetRef ref,
+  String? seenWhatsNewVersion,
+) async {
   final settingsNotifier = ref.read(settingsProvider.notifier);
 
   if (await settingsNotifier.shouldShowWhatsNew()) {
@@ -25,46 +28,48 @@ void showWhatsNewDialog(
             key: const Key('whats-new-dialog'),
             title: Text(context.loc.whatsNewDialogTitle),
             content: SingleChildScrollView(
-                child: Column(children: [
-              Image(image: AssetImage('assets/images/whats_new/plans.png')),
-              SizedBox(height: 15),
-              Text.rich(TextSpan(
-                text: context.loc.whatsNewDialogPlans,
-              )),
-              SizedBox(height: 30),
-              SvgPicture.asset(
-                Theme.of(context).brightness == Brightness.dark
-                    ? 'assets/images/whats_new/github_mark_white.svg'
-                    : 'assets/images/whats_new/github_mark.svg',
-                semanticsLabel: 'GitHub Logo',
-                width: 30,
-                height: 30,
-              ),
-              SizedBox(height: 15),
-              Text.rich(
-                TextSpan(
-                  text: whatsNewDialogOpenSourceText.split('GitHub')[0],
-                  children: [
+              child: Column(
+                children: [
+                  Image(image: AssetImage('assets/images/whats_new/plans.png')),
+                  SizedBox(height: 15),
+                  Text.rich(TextSpan(text: context.loc.whatsNewDialogPlans)),
+                  SizedBox(height: 30),
+                  SvgPicture.asset(
+                    Theme.of(context).brightness == Brightness.dark
+                        ? 'assets/images/whats_new/github_mark_white.svg'
+                        : 'assets/images/whats_new/github_mark.svg',
+                    semanticsLabel: 'GitHub Logo',
+                    width: 30,
+                    height: 30,
+                  ),
+                  SizedBox(height: 15),
+                  Text.rich(
                     TextSpan(
-                      text: 'GitHub',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          final url = Uri.parse(
-                              'https://github.com/searchwork/nwt-reading');
-                          launchUrl(url);
-                        },
+                      text: whatsNewDialogOpenSourceText.split('GitHub')[0],
+                      children: [
+                        TextSpan(
+                          text: 'GitHub',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              final url = Uri.parse(
+                                'https://github.com/searchwork/nwt-reading',
+                              );
+                              launchUrl(url);
+                            },
+                        ),
+                        TextSpan(
+                          text: whatsNewDialogOpenSourceText.split('GitHub')[1],
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: whatsNewDialogOpenSourceText.split('GitHub')[1],
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ])),
+            ),
             actions: <Widget>[
               OutlinedButton(
                 key: const Key('later'),

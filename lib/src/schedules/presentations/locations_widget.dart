@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/locations_localizations_getter.dart';
 import 'package:nwt_reading/src/schedules/entities/locations.dart';
@@ -13,8 +13,10 @@ class LocationsWidget extends ConsumerWidget {
     final locationsText = locations
         .asMap()
         .entries
-        .map((location) =>
-            '${context.locationsLoc.getLocation(location.value.key)} ${location.value.refs}')
+        .map(
+          (location) =>
+              '${context.locationsLoc.getLocation(location.value.key)} ${location.value.refs}',
+        )
         .toList()
         .join(' — ');
 

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/presentation/plan.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
@@ -22,14 +22,16 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
   int topDayIndex = 0;
   ScheduleKey? scheduleKey;
 
-  void resetTopDayIndex(Bookmark? bookmark) =>
-      setState(() => topDayIndex = bookmark == null
-          ? 0
-          : max(
-              0,
-              bookmark.sectionIndex < 0
-                  ? bookmark.dayIndex - 1
-                  : bookmark.dayIndex));
+  void resetTopDayIndex(Bookmark? bookmark) => setState(
+    () => topDayIndex = bookmark == null
+        ? 0
+        : max(
+            0,
+            bookmark.sectionIndex < 0
+                ? bookmark.dayIndex - 1
+                : bookmark.dayIndex,
+          ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +55,12 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
       final day = schedule.days[index];
       final isCurrentDay = plan.bookmark.dayIndex == index;
       final isTargetDay = todayTargetIndex == index;
-      final dividerColor =
-          isCurrentDay ? badgeColor : Theme.of(context).colorScheme.primary;
-      final remainingDays = planNotifier
-          .getRemainingDays(Bookmark(dayIndex: index, sectionIndex: 0));
+      final dividerColor = isCurrentDay
+          ? badgeColor
+          : Theme.of(context).colorScheme.primary;
+      final remainingDays = planNotifier.getRemainingDays(
+        Bookmark(dayIndex: index, sectionIndex: 0),
+      );
       final date = plan.withTargetDate && remainingDays != null
           ? targetDate?.subtract(Duration(days: remainingDays))
           : null;
@@ -64,18 +68,20 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
       final dayCard = Padding(
         padding: const EdgeInsets.only(left: 15.0, right: 15.0),
         child: DayCard(
-            date: date,
-            key: Key('day-$index'),
-            planId: planId,
-            day: day,
-            dayIndex: index),
+          date: date,
+          key: Key('day-$index'),
+          planId: planId,
+          day: day,
+          dayIndex: index,
+        ),
       );
       final dayCardWithDivider = (isCurrentDay || isTargetDay)
           ? Column(
               children: [
                 Container(
-                    padding: const EdgeInsets.only(left: 7, right: 15),
-                    child: Row(children: [
+                  padding: const EdgeInsets.only(left: 7, right: 15),
+                  child: Row(
+                    children: [
                       Container(
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
@@ -84,12 +90,15 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                         ),
                       ),
                       Expanded(
-                          child: Divider(
-                        key: Key(isCurrentDay ? 'current-day' : 'target-day'),
-                        color: dividerColor,
-                        thickness: 3,
-                      ))
-                    ])),
+                        child: Divider(
+                          key: Key(isCurrentDay ? 'current-day' : 'target-day'),
+                          color: dividerColor,
+                          thickness: 3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 dayCard,
               ],
             )
@@ -112,75 +121,78 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
     }
 
     return Scaffold(
-        appBar: AppBar(
-          title: deviationDays == 0
-              ? Text(getPlanName(context, plan))
-              : Badge(
-                  label: Text('${deviationDays.abs()}'),
-                  backgroundColor: badgeColor,
-                  offset: Offset(23, -5),
-                  child: Text(getPlanName(context, plan)),
+      appBar: AppBar(
+        title: deviationDays == 0
+            ? Text(getPlanName(context, plan))
+            : Badge(
+                label: Text('${deviationDays.abs()}'),
+                backgroundColor: badgeColor,
+                offset: Offset(23, -5),
+                child: Text(getPlanName(context, plan)),
+              ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit),
+            onPressed: () => showDialog<String>(
+              context: context,
+              builder: (BuildContext context) => PlanEditDialog(planId),
+            ),
+          ),
+        ],
+      ),
+      body: switch (asyncSchedule) {
+        AsyncValue(:final valueOrNull?) => Column(
+          children: [
+            LinearProgressIndicator(value: progress),
+            if (plan.lastDate == null && plan.bookmark.dayIndex == 0)
+              Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Text(
+                  context.loc.schedulePageContinueNotice,
+                  key: const Key('continue-notice'),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.edit),
-              onPressed: () => showDialog<String>(
-                context: context,
-                builder: (BuildContext context) => PlanEditDialog(planId),
+              ),
+            Flexible(
+              child: CustomScrollView(
+                controller: controller,
+                center: centerKey,
+                slivers: <Widget>[
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (BuildContext context, int index) => scheduleListBuilder(
+                        valueOrNull,
+                        topDayIndex - 1 - index,
+                      ),
+                      childCount: topDayIndex,
+                    ),
+                  ),
+                  SliverList(
+                    key: centerKey,
+                    delegate: SliverChildBuilderDelegate(
+                      (BuildContext context, int index) =>
+                          scheduleListBuilder(valueOrNull, topDayIndex + index),
+                      childCount: valueOrNull.days.length - topDayIndex,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
-        body: switch (asyncSchedule) {
-          AsyncValue(:final valueOrNull?) => Column(
-              children: [
-                LinearProgressIndicator(value: progress),
-                if (plan.lastDate == null && plan.bookmark.dayIndex == 0)
-                  Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Text(
-                      context.loc.schedulePageContinueNotice,
-                      key: const Key('continue-notice'),
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary),
-                    ),
-                  ),
-                Flexible(
-                  child: CustomScrollView(
-                    controller: controller,
-                    center: centerKey,
-                    slivers: <Widget>[
-                      SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                            (BuildContext context, int index) =>
-                                scheduleListBuilder(
-                                    valueOrNull, topDayIndex - 1 - index),
-                            childCount: topDayIndex),
-                      ),
-                      SliverList(
-                        key: centerKey,
-                        delegate: SliverChildBuilderDelegate(
-                          (BuildContext context, int index) =>
-                              scheduleListBuilder(
-                                  valueOrNull, topDayIndex + index),
-                          childCount: valueOrNull.days.length - topDayIndex,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          AsyncValue(:final error?) => Text('Error: $error'),
-          _ => const Center(child: CircularProgressIndicator()),
+        AsyncValue(:final error?) => Text('Error: $error'),
+        _ => const Center(child: CircularProgressIndicator()),
+      },
+      floatingActionButton: FloatingActionButton(
+        tooltip: context.loc.schedulePageJumpToBookmarkTooltip,
+        onPressed: () {
+          resetTopDayIndex(plan.bookmark);
+          controller.jumpTo(0.0);
         },
-        floatingActionButton: FloatingActionButton(
-          tooltip: context.loc.schedulePageJumpToBookmarkTooltip,
-          onPressed: () {
-            resetTopDayIndex(plan.bookmark);
-            controller.jumpTo(0.0);
-          },
-          child: const Icon(Icons.bookmark),
-        ));
+        child: const Icon(Icons.bookmark),
+      ),
+    );
   }
 }

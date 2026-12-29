@@ -16,9 +16,7 @@ void main() async {
   test('Stays on AsyncLoading before init', () async {
     final tester = await getAsyncNotifierTester(eventsProvider);
 
-    verify(
-      () => tester.listener(null, asyncLoadingValue),
-    );
+    verify(() => tester.listener(null, asyncLoadingValue));
     verifyNoMoreInteractions(tester.listener);
   });
 
@@ -28,8 +26,10 @@ void main() async {
     final result = await tester.container.read(eventsProvider.future);
 
     expect(result.events.length, greaterThanOrEqualTo(244));
-    expect(deepCollectionEquals(result.events['b. 1000 B.C.E.-z'], testEvent),
-        true);
+    expect(
+      deepCollectionEquals(result.events['b. 1000 B.C.E.-z'], testEvent),
+      true,
+    );
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Events>(result)),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
@@ -26,8 +26,10 @@ void testSettings() {
     await tester.tap(find.byIcon(Icons.auto_mode));
     await tester.pumpAndSettle();
 
-    expect(Theme.of(context).brightness,
-        SchedulerBinding.instance.platformDispatcher.platformBrightness);
+    expect(
+      Theme.of(context).brightness,
+      SchedulerBinding.instance.platformDispatcher.platformBrightness,
+    );
 
     await tester.tap(find.byIcon(Icons.dark_mode));
     await tester.pumpAndSettle();
@@ -37,15 +39,19 @@ void testSettings() {
     await tester.tap(find.byIcon(Icons.auto_mode));
     await tester.pumpAndSettle();
 
-    expect(Theme.of(context).brightness,
-        SchedulerBinding.instance.platformDispatcher.platformBrightness);
+    expect(
+      Theme.of(context).brightness,
+      SchedulerBinding.instance.platformDispatcher.platformBrightness,
+    );
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     expect(
-        find.byKey(
-            Key('plan-${providerContainer.read(plansProvider).plans[1].id}')),
-        findsOneWidget);
+      find.byKey(
+        Key('plan-${providerContainer.read(plansProvider).plans[1].id}'),
+      ),
+      findsOneWidget,
+    );
   });
 }

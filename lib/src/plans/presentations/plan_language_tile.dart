@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/bible_languages/entities/bible_languages.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
@@ -31,14 +31,16 @@ class PlanLanguageTile extends ConsumerWidget {
           if (value != null) planEdit.updateLanguage(value);
         },
         items: bibleLanguages?.bibleLanguages.entries
-            .map((MapEntry<String, BibleLanguage> bibleLanguage) =>
-                DropdownMenuItem<String>(
-                  value: bibleLanguage.key,
-                  child: Text(
-                    bibleLanguage.value.name,
-                    key: Key('language-${bibleLanguage.key}'),
+            .map(
+              (MapEntry<String, BibleLanguage> bibleLanguage) =>
+                  DropdownMenuItem<String>(
+                    value: bibleLanguage.key,
+                    child: Text(
+                      bibleLanguage.value.name,
+                      key: Key('language-${bibleLanguage.key}'),
+                    ),
                   ),
-                ))
+            )
             .toList(),
         isExpanded: true,
       ),

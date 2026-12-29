@@ -9,14 +9,20 @@ class ProviderLogger extends ProviderObserver {
     ProviderContainer container,
   ) {
     debugPrint(
-        'didAddProvider: ${provider.name ?? provider.runtimeType} -- value: ${value.toString().characters.take(70)}');
+      'didAddProvider: ${provider.name ?? provider.runtimeType} -- value: ${value.toString().characters.take(70)}',
+    );
   }
 
   @override
-  void providerDidFail(ProviderBase<dynamic> provider, Object error,
-      StackTrace stackTrace, ProviderContainer container) {
+  void providerDidFail(
+    ProviderBase<dynamic> provider,
+    Object error,
+    StackTrace stackTrace,
+    ProviderContainer container,
+  ) {
     debugPrint(
-        'providerDidFail: ${provider.name ?? provider.runtimeType} -- error: ${error.toString()}');
+      'providerDidFail: ${provider.name ?? provider.runtimeType} -- error: ${error.toString()}',
+    );
   }
 
   @override
@@ -35,6 +41,7 @@ class ProviderLogger extends ProviderObserver {
     ProviderContainer container,
   ) {
     debugPrint(
-        'didUpdateProvider: ${provider.name ?? provider.runtimeType} -- newValue: ${newValue.toString().characters.take(70)}');
+      'didUpdateProvider: ${provider.name ?? provider.runtimeType} -- newValue: ${newValue.toString().characters.take(70)}',
+    );
   }
 }

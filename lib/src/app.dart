@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_gen/gen_l10n/locations_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nwt_reading/generated/gen_l10n/app_localizations.dart';
+import 'package:nwt_reading/generated/gen_l10n/locations_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/settings/stories/settings_story.dart';
@@ -18,37 +18,37 @@ class App extends ConsumerWidget {
     final themeMode = ref.watch(settingsProvider).valueOrNull?.themeMode;
 
     return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        restorationScopeId: 'app',
-        localizationsDelegates: [
-          ...AppLocalizations.localizationsDelegates,
-          LocationsLocalizations.delegate
-        ],
-        supportedLocales: [
-          Locale('en'), // Default locale
-          ...AppLocalizations.supportedLocales,
-        ],
-        onGenerateTitle: (BuildContext context) => context.loc.appTitle,
-        theme: lightTheme,
-        darkTheme: darkTheme,
-        themeMode: themeMode,
+      debugShowCheckedModeBanner: false,
+      restorationScopeId: 'app',
+      localizationsDelegates: [
+        ...AppLocalizations.localizationsDelegates,
+        LocationsLocalizations.delegate,
+      ],
+      supportedLocales: [
+        Locale('en'), // Default locale
+        ...AppLocalizations.supportedLocales,
+      ],
+      onGenerateTitle: (BuildContext context) => context.loc.appTitle,
+      theme: lightTheme,
+      darkTheme: darkTheme,
+      themeMode: themeMode,
 
-        // Define a function to handle named routes in order to support
-        // Flutter web url navigation and deep linking.
-        onGenerateRoute: (RouteSettings routeSettings) =>
-            MaterialPageRoute<void>(
-              settings: routeSettings,
-              builder: (BuildContext context) {
-                switch (routeSettings.name) {
-                  case SettingsPage.routeName:
-                    return const SettingsPage();
-                  case SchedulePage.routeName:
-                    return const SchedulePage();
-                  case PlansPage.routeName:
-                  default:
-                    return const PlansPage();
-                }
-              },
-            ));
+      // Define a function to handle named routes in order to support
+      // Flutter web url navigation and deep linking.
+      onGenerateRoute: (RouteSettings routeSettings) => MaterialPageRoute<void>(
+        settings: routeSettings,
+        builder: (BuildContext context) {
+          switch (routeSettings.name) {
+            case SettingsPage.routeName:
+              return const SettingsPage();
+            case SchedulePage.routeName:
+              return const SchedulePage();
+            case PlansPage.routeName:
+            default:
+              return const PlansPage();
+          }
+        },
+      ),
+    );
   }
 }

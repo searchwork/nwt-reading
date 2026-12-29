@@ -1,19 +1,20 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/entities/incomplete_notifier.dart';
 
 final bibleLanguagesProvider =
     AsyncNotifierProvider<IncompleteNotifier<BibleLanguages>, BibleLanguages>(
-        IncompleteNotifier.new,
-        name: 'bibleLanguagesProvider');
+      IncompleteNotifier.new,
+      name: 'bibleLanguagesProvider',
+    );
 
 @immutable
 class BibleLanguages {
   const BibleLanguages._internal(this.bibleLanguages);
   factory BibleLanguages(
-          Map<BibleLanguageCode, BibleLanguage> bibleLanguages) =>
-      BibleLanguages._internal(Map.unmodifiable(bibleLanguages));
+    Map<BibleLanguageCode, BibleLanguage> bibleLanguages,
+  ) => BibleLanguages._internal(Map.unmodifiable(bibleLanguages));
 
   final Map<BibleLanguageCode, BibleLanguage> bibleLanguages;
 
@@ -26,11 +27,12 @@ typedef BibleLanguageCode = String;
 
 @immutable
 class BibleLanguage extends Equatable {
-  const BibleLanguage(
-      {required this.name,
-      required this.wtCode,
-      required this.urlPath,
-      required this.books});
+  const BibleLanguage({
+    required this.name,
+    required this.wtCode,
+    required this.urlPath,
+    required this.books,
+  });
 
   final String name;
   final String wtCode;

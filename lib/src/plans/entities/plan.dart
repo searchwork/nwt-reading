@@ -1,13 +1,14 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
 import 'package:nwt_reading/src/schedules/entities/schedule.dart';
 
 final planProviderFamily =
     AutoDisposeNotifierProviderFamily<PlanNotifier, Plan, String>(
-        PlanNotifier.new,
-        name: 'planProviderFamily');
+      PlanNotifier.new,
+      name: 'planProviderFamily',
+    );
 
 class PlanNotifier extends AutoDisposeFamilyNotifier<Plan, String> {
   PlansNotifier? plansNotifier;
@@ -33,21 +34,23 @@ class PlanNotifier extends AutoDisposeFamilyNotifier<Plan, String> {
 
   bool isRead({required int dayIndex, required int sectionIndex}) =>
       state.bookmark.compareTo(
-          Bookmark(dayIndex: dayIndex, sectionIndex: sectionIndex)) >=
+        Bookmark(dayIndex: dayIndex, sectionIndex: sectionIndex),
+      ) >=
       0;
 
-  void toggleRead(
-          {required int dayIndex,
-          required int sectionIndex,
-          bool force = false}) =>
-      isRead(dayIndex: dayIndex, sectionIndex: sectionIndex)
-          ? setUnread(
-              dayIndex: dayIndex, sectionIndex: sectionIndex, force: force)
-          : setRead(
-              dayIndex: dayIndex, sectionIndex: sectionIndex, force: force);
+  void toggleRead({
+    required int dayIndex,
+    required int sectionIndex,
+    bool force = false,
+  }) => isRead(dayIndex: dayIndex, sectionIndex: sectionIndex)
+      ? setUnread(dayIndex: dayIndex, sectionIndex: sectionIndex, force: force)
+      : setRead(dayIndex: dayIndex, sectionIndex: sectionIndex, force: force);
 
-  void setRead(
-      {required int dayIndex, required int sectionIndex, bool force = false}) {
+  void setRead({
+    required int dayIndex,
+    required int sectionIndex,
+    bool force = false,
+  }) {
     final sections = schedule?.days[dayIndex].sections.length;
     final newBookmark = sections != null && sectionIndex >= sections - 1
         ? Bookmark(dayIndex: dayIndex + 1, sectionIndex: -1)
@@ -57,24 +60,28 @@ class PlanNotifier extends AutoDisposeFamilyNotifier<Plan, String> {
       throw TogglingTooManyDaysException();
     }
 
-    plansNotifier?.updatePlan(state.copyWith(
-      bookmark: newBookmark,
-      startDate: getStartDate(newBookmark),
-      lastDate: DateUtils.dateOnly(DateTime.now()),
-      targetDate: state.targetDate ?? calcTargetDate(newBookmark),
-    ));
+    plansNotifier?.updatePlan(
+      state.copyWith(
+        bookmark: newBookmark,
+        startDate: getStartDate(newBookmark),
+        lastDate: DateUtils.dateOnly(DateTime.now()),
+        targetDate: state.targetDate ?? calcTargetDate(newBookmark),
+      ),
+    );
   }
 
-  void setUnread(
-          {required int dayIndex,
-          required int sectionIndex,
-          bool force = false}) =>
+  void setUnread({
+    required int dayIndex,
+    required int sectionIndex,
+    bool force = false,
+  }) =>
       setRead(dayIndex: dayIndex, sectionIndex: sectionIndex - 1, force: force);
 
   void resetTargetDate() {
     if (state.withTargetDate) {
       plansNotifier?.updatePlan(
-          state.copyWith(targetDate: calcTargetDate(state.bookmark)));
+        state.copyWith(targetDate: calcTargetDate(state.bookmark)),
+      );
     }
   }
 
@@ -109,17 +116,18 @@ class PlanNotifier extends AutoDisposeFamilyNotifier<Plan, String> {
         : null;
   }
 
-  int? todayTargetIndex() => state.withTargetDate &&
-          getTargetDate() != null &&
-          schedule != null
+  int? todayTargetIndex() =>
+      state.withTargetDate && getTargetDate() != null && schedule != null
       ? schedule!.length -
-          getTargetDate()!.difference(DateUtils.dateOnly(DateTime.now())).inDays
+            getTargetDate()!
+                .difference(DateUtils.dateOnly(DateTime.now()))
+                .inDays
       : null;
 
   DateTime? getStartDate([Bookmark? bookmark]) => state.withTargetDate
       ? state.startDate ??
-          DateUtils.dateOnly(DateTime.now())
-              .add(Duration(days: -(bookmark ?? state.bookmark).dayIndex))
+            DateUtils.dateOnly(DateTime.now())
+                .add(Duration(days: -(bookmark ?? state.bookmark).dayIndex))
       : null;
 
   int? getRemainingDays([Bookmark? bookmark]) => schedule == null
@@ -172,55 +180,46 @@ class Plan extends Equatable {
     bool? nullStartDate,
     bool? nullLastDate,
     bool? nullTargetDate,
-  }) =>
-      Plan(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        scheduleKey: scheduleKey ?? this.scheduleKey,
-        language: language ?? this.language,
-        bookmark: bookmark ?? this.bookmark,
-        startDate: nullStartDate == true ? null : startDate ?? this.startDate,
-        lastDate: nullLastDate == true ? null : lastDate ?? this.lastDate,
-        targetDate:
-            nullTargetDate == true ? null : targetDate ?? this.targetDate,
-        withTargetDate: withTargetDate ?? this.withTargetDate,
-        showEvents: showEvents ?? this.showEvents,
-        showLocations: showLocations ?? this.showLocations,
-      );
+  }) => Plan(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    scheduleKey: scheduleKey ?? this.scheduleKey,
+    language: language ?? this.language,
+    bookmark: bookmark ?? this.bookmark,
+    startDate: nullStartDate == true ? null : startDate ?? this.startDate,
+    lastDate: nullLastDate == true ? null : lastDate ?? this.lastDate,
+    targetDate: nullTargetDate == true ? null : targetDate ?? this.targetDate,
+    withTargetDate: withTargetDate ?? this.withTargetDate,
+    showEvents: showEvents ?? this.showEvents,
+    showLocations: showLocations ?? this.showLocations,
+  );
 
   @override
   List<Object?> get props => [
-        name,
-        scheduleKey,
-        language,
-        bookmark,
-        startDate,
-        lastDate,
-        targetDate,
-        withTargetDate,
-        showEvents,
-        showLocations
-      ];
+    name,
+    scheduleKey,
+    language,
+    bookmark,
+    startDate,
+    lastDate,
+    targetDate,
+    withTargetDate,
+    showEvents,
+    showLocations,
+  ];
 }
 
 @immutable
 class Bookmark extends Equatable implements Comparable<Bookmark> {
-  const Bookmark({
-    required this.dayIndex,
-    required this.sectionIndex,
-  });
+  const Bookmark({required this.dayIndex, required this.sectionIndex});
 
   final int dayIndex;
   final int sectionIndex;
 
-  Bookmark copyWith({
-    int? dayIndex,
-    int? sectionIndex,
-  }) =>
-      Bookmark(
-        dayIndex: dayIndex ?? this.dayIndex,
-        sectionIndex: sectionIndex ?? this.sectionIndex,
-      );
+  Bookmark copyWith({int? dayIndex, int? sectionIndex}) => Bookmark(
+    dayIndex: dayIndex ?? this.dayIndex,
+    sectionIndex: sectionIndex ?? this.sectionIndex,
+  );
 
   @override
   List<Object> get props => [dayIndex, sectionIndex];

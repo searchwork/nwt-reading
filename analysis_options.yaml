@@ -6,10 +6,18 @@ linter:
     prefer_single_quotes: true
 
 analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   language:
     strict-raw-types: true
     strict-inference: true
     strict-casts: true
-  plugins:
-    # Disable riverpod_lint for now as it makes the analyzer extremely slow.
-    # - custom_lint
+  # plugins:
+  #   # Disable riverpod_lint for now as it makes the analyzer extremely slow.
+  #   - custom_lint

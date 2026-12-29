@@ -4,8 +4,10 @@ import 'package:nwt_reading/src/plans/entities/plans.dart';
 import 'package:nwt_reading/src/schedules/entities/schedule.dart';
 
 final planEditProviderFamily =
-    AutoDisposeNotifierProviderFamily<PlanEdit, Plan, String?>(PlanEdit.new,
-        name: 'planEditProviderFamily');
+    AutoDisposeNotifierProviderFamily<PlanEdit, Plan, String?>(
+      PlanEdit.new,
+      name: 'planEditProviderFamily',
+    );
 
 class PlanEdit extends AutoDisposeFamilyNotifier<Plan, String?> {
   String? planId;
@@ -34,12 +36,13 @@ class PlanEdit extends AutoDisposeFamilyNotifier<Plan, String?> {
     final oldScheduleDuration = state.scheduleKey.duration;
 
     if (scheduleDuration != oldScheduleDuration) {
-      final newScheduleKey =
-          state.scheduleKey.copyWith(duration: scheduleDuration);
+      final newScheduleKey = state.scheduleKey.copyWith(
+        duration: scheduleDuration,
+      );
       final newScheduleLength =
           (await ref.read(scheduleProviderFamily(newScheduleKey).future))
-                  ?.length ??
-              1;
+              ?.length ??
+          1;
       final oldScheduleLength = getSchedule()?.length ?? 1;
       final newDayIndex =
           (state.bookmark.dayIndex * newScheduleLength / oldScheduleLength)

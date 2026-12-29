@@ -19,8 +19,9 @@ final plansRepositoryProvider = Provider<PlansRepository>((ref) {
   final sharedPreferences = ref.watch(sharedPreferencesRepositoryProvider);
 
   ref.listen(plansProvider, (previousPlans, currentPlans) {
-    final plansSerialized =
-        PlansSerializer().convertPlansToStringList(currentPlans);
+    final plansSerialized = PlansSerializer().convertPlansToStringList(
+      currentPlans,
+    );
     sharedPreferences.setStringList(_preferenceKey, plansSerialized);
   });
 
@@ -35,8 +36,9 @@ class PlansRepository {
 
   void load() {
     final plansSerialized = preferences.getStringList(_preferenceKey);
-    final legacyExportSerialized =
-        preferences.getString(_legacyExportPreferenceKey);
+    final legacyExportSerialized = preferences.getString(
+      _legacyExportPreferenceKey,
+    );
     final plansNotifier = ref.read(plansProvider.notifier);
 
     Plans plans = Plans(const []);
@@ -66,31 +68,37 @@ class PlansRepository {
           }
 
           final scheduleKey = ScheduleKey(
-              type: ScheduleType.values.byName(currentSchedule),
-              duration: ScheduleDuration.values.byName(
-                  (schedule['duration'] as String? ?? '1y')
-                      .split('')
-                      .reversed
-                      .join('')),
-              version: '1.0');
+            type: ScheduleType.values.byName(currentSchedule),
+            duration: ScheduleDuration.values.byName(
+              (schedule['duration'] as String? ?? '1y')
+                  .split('')
+                  .reversed
+                  .join(''),
+            ),
+            version: '1.0',
+          );
 
           Bookmark bookmark;
           try {
             bookmark = Bookmark(
-                dayIndex:
-                    int.tryParse(schedule['readIndex'] as String? ?? '0') ?? 0,
-                sectionIndex: -1);
+              dayIndex:
+                  int.tryParse(schedule['readIndex'] as String? ?? '0') ?? 0,
+              sectionIndex: -1,
+            );
           } catch (e) {
             debugPrint(
-                'Import readIndex from legacy failed with error $e. Trying to import as int');
+              'Import readIndex from legacy failed with error $e. Trying to import as int',
+            );
             bookmark = Bookmark(
-                dayIndex: schedule['readIndex'] as int? ?? 0, sectionIndex: -1);
+              dayIndex: schedule['readIndex'] as int? ?? 0,
+              sectionIndex: -1,
+            );
           }
 
           final DateTime? targetDate =
               withTargetDate && schedule['endDate'] != null
-                  ? DateTime.tryParse(schedule['endDate'] as String)
-                  : null;
+              ? DateTime.tryParse(schedule['endDate'] as String)
+              : null;
 
           plans = Plans([
             Plan(
@@ -102,7 +110,7 @@ class PlansRepository {
               withTargetDate: withTargetDate,
               showEvents: showEvents,
               showLocations: showLocations,
-            )
+            ),
           ]);
         }
       }

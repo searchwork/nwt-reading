@@ -15,11 +15,7 @@ class NotifierTester<T> {
       overrides: overrides,
       observers: [ProviderLogger()],
     );
-    container.listen(
-      provider,
-      listener.call,
-      fireImmediately: true,
-    );
+    container.listen(provider, listener.call, fireImmediately: true);
   }
 
   final NotifierProvider<Notifier<dynamic>, T> provider;
@@ -33,11 +29,7 @@ class AsyncNotifierTester<T> {
       overrides: overrides,
       observers: [ProviderLogger()],
     );
-    container.listen(
-      provider,
-      listener.call,
-      fireImmediately: true,
-    );
+    container.listen(provider, listener.call, fireImmediately: true);
   }
 
   final AsyncNotifierProvider<AsyncNotifier<dynamic>, T> provider;
@@ -46,30 +38,40 @@ class AsyncNotifierTester<T> {
 }
 
 Future<NotifierTester<dynamic>> getNotifierTester(
-    NotifierProvider<Notifier<dynamic>, dynamic> provider,
-    [Map<String, Object> preferences = const {}]) async {
+  NotifierProvider<Notifier<dynamic>, dynamic> provider, [
+  Map<String, Object> preferences = const {},
+]) async {
   SharedPreferences.setMockInitialValues(preferences);
   final sharedPreferences = await SharedPreferences.getInstance();
 
-  final tester = NotifierTester<dynamic>(provider, overrides: [
-    sharedPreferencesRepositoryProvider
-        .overrideWith((ref) => sharedPreferences),
-  ]);
+  final tester = NotifierTester<dynamic>(
+    provider,
+    overrides: [
+      sharedPreferencesRepositoryProvider.overrideWith(
+        (ref) => sharedPreferences,
+      ),
+    ],
+  );
   addTearDown(tester.container.dispose);
 
   return tester;
 }
 
 Future<AsyncNotifierTester<dynamic>> getAsyncNotifierTester(
-    AsyncNotifierProvider<AsyncNotifier<dynamic>, dynamic> provider,
-    [Map<String, Object> preferences = const {}]) async {
+  AsyncNotifierProvider<AsyncNotifier<dynamic>, dynamic> provider, [
+  Map<String, Object> preferences = const {},
+]) async {
   SharedPreferences.setMockInitialValues(preferences);
   final sharedPreferences = await SharedPreferences.getInstance();
 
-  final tester = AsyncNotifierTester<dynamic>(provider, overrides: [
-    sharedPreferencesRepositoryProvider
-        .overrideWith((ref) => sharedPreferences),
-  ]);
+  final tester = AsyncNotifierTester<dynamic>(
+    provider,
+    overrides: [
+      sharedPreferencesRepositoryProvider.overrideWith(
+        (ref) => sharedPreferences,
+      ),
+    ],
+  );
   addTearDown(tester.container.dispose);
 
   return tester;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/entities/plans.dart';
@@ -12,7 +12,8 @@ void testDelete() {
     final providerContainer = await getDefaultProviderContainer(tester);
     await tester.scrollUntilVisible(
       find.byKey(
-          Key('plan-${providerContainer.read(plansProvider).plans.last.id}')),
+        Key('plan-${providerContainer.read(plansProvider).plans.last.id}'),
+      ),
       500.0,
     );
     await tester.pumpAndSettle();
@@ -21,14 +22,20 @@ void testDelete() {
     await tester.tap(find.byIcon(Icons.edit));
     await tester.pumpAndSettle();
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byType(SegmentedButton<ScheduleDuration>),
-            matching: find.byType(Text))
-        .first);
+            matching: find.byType(Text),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byIcon(Icons.delete).first, 50.0,
-        scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.delete).first,
+      50.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.delete));
     await tester.pumpAndSettle();
@@ -39,8 +46,11 @@ void testDelete() {
     expect(plans.last.id, 'e37bf9df-077a-49db-adcb-d56384906103');
 
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
-    await tester.scrollUntilVisible(find.byIcon(Icons.delete).first, 200.0,
-        scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.delete).first,
+      200.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.delete));
     await tester.pumpAndSettle();

@@ -29,11 +29,14 @@ import 'whats_new/got_it.dart';
 import 'whats_new/later.dart';
 
 Future<ProviderContainer> getDefaultProviderContainer(
-        WidgetTester tester) async =>
-    SettledTester(tester, sharedPreferences: {
-      ...testPlansPreferences,
-      ...await getWhatsNewSeenPreference()
-    }).providerContainer;
+  WidgetTester tester,
+) async => SettledTester(
+  tester,
+  sharedPreferences: {
+    ...testPlansPreferences,
+    ...await getWhatsNewSeenPreference(),
+  },
+).providerContainer;
 
 void main() async {
   WidgetController.hitTestWarningShouldBeFatal = true;
