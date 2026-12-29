@@ -65,8 +65,9 @@ jobs:
         with:
           profile: pixel_6_pro
           api-level: 29
+          arch: x86_64
           disable-animations: true
-          script: flutter test integration_test/app_test.dart
+          script: flutter test integration_test/app_test.dart -d emulator-5554
 
       - env:
           ANDROID_STORE_KEY_PROPERTIES: |
