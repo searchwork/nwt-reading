@@ -34,6 +34,7 @@ Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). By contri
 ## Commit Message Guidelines
 
 - Use clear and concise commit messages following [Conventional Commits](https://www.conventionalcommits.org/).
+- Enable the repository commit-message hook locally: `git config core.hooksPath .githooks`
 - Use the following format:
 
     ```text
