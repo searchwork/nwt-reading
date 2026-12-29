@@ -10,6 +10,7 @@ class PlansGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final plans = ref.watch(plansProvider);
+    final safeAreaPadding = MediaQuery.paddingOf(context);
 
     return plans.plans.isEmpty
         ? Center(
@@ -19,7 +20,12 @@ class PlansGrid extends ConsumerWidget {
         : GridView.extent(
             childAspectRatio: 1.6,
             maxCrossAxisExtent: 600,
-            padding: const EdgeInsets.all(20),
+            padding: EdgeInsets.fromLTRB(
+              20 + safeAreaPadding.left,
+              20,
+              20 + safeAreaPadding.right,
+              20 + safeAreaPadding.bottom,
+            ),
             crossAxisSpacing: 20,
             mainAxisSpacing: 20,
             restorationId: 'plansView',

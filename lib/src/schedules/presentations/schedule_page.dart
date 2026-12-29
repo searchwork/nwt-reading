@@ -160,21 +160,32 @@ class _SchedulePageState extends ConsumerState<SchedulePage> {
                 controller: controller,
                 center: centerKey,
                 slivers: <Widget>[
-                  SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (BuildContext context, int index) => scheduleListBuilder(
-                        valueOrNull,
-                        topDayIndex - 1 - index,
+                  SliverSafeArea(
+                    top: false,
+                    bottom: false,
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (BuildContext context, int index) =>
+                            scheduleListBuilder(
+                              valueOrNull,
+                              topDayIndex - 1 - index,
+                            ),
+                        childCount: topDayIndex,
                       ),
-                      childCount: topDayIndex,
                     ),
                   ),
-                  SliverList(
+                  SliverSafeArea(
                     key: centerKey,
-                    delegate: SliverChildBuilderDelegate(
-                      (BuildContext context, int index) =>
-                          scheduleListBuilder(valueOrNull, topDayIndex + index),
-                      childCount: valueOrNull.days.length - topDayIndex,
+                    top: false,
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (BuildContext context, int index) =>
+                            scheduleListBuilder(
+                              valueOrNull,
+                              topDayIndex + index,
+                            ),
+                        childCount: valueOrNull.days.length - topDayIndex,
+                      ),
                     ),
                   ),
                 ],
