@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/entities/plan.dart';
@@ -33,11 +33,14 @@ void testChangePlanDuration() {
       await tester.tap(find.byIcon(Icons.edit));
       await tester.pumpAndSettle();
       await SystemChannels.textInput.invokeMethod('TextInput.hide');
-      await tester.tap(find
-          .descendant(
+      await tester.tap(
+        find
+            .descendant(
               of: find.byType(SegmentedButton<ScheduleDuration>),
-              matching: find.byType(Text))
-          .at(index));
+              matching: find.byType(Text),
+            )
+            .at(index),
+      );
       await tester.pumpAndSettle();
 
       var plan = providerContainer.read(plansProvider).plans.first;

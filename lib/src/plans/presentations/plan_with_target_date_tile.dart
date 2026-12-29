@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/entities/plan.dart';
@@ -14,8 +14,9 @@ class PlanWithTargetDateTile extends ConsumerWidget {
     final plan = ref.watch(planEditProviderFamily(planId));
     ref.watch(planEditProviderFamily(planId));
     final planEdit = ref.read(planEditProviderFamily(planId).notifier);
-    final planNotifier =
-        planId != null ? ref.read(planProviderFamily(planId!).notifier) : null;
+    final planNotifier = planId != null
+        ? ref.read(planProviderFamily(planId!).notifier)
+        : null;
     final deviationDays = planNotifier?.getDeviationDays() ?? 0;
 
     return ListTile(
@@ -26,15 +27,17 @@ class PlanWithTargetDateTile extends ConsumerWidget {
           Text(context.loc.planEditPageWithTargetDateSubtitle),
           if (planId != null && plan.withTargetDate && plan.targetDate != null)
             Text(
-                key: const Key('target-status'),
-                context.loc.planEditPageWithTargetDateStatusSubtitle(
-                    plan.targetDate!,
-                    deviationDays > 0
-                        ? 'ahead'
-                        : deviationDays < 0
-                            ? 'behind'
-                            : 'on time',
-                    deviationDays.abs())),
+              key: const Key('target-status'),
+              context.loc.planEditPageWithTargetDateStatusSubtitle(
+                plan.targetDate!,
+                deviationDays > 0
+                    ? 'ahead'
+                    : deviationDays < 0
+                    ? 'behind'
+                    : 'on time',
+                deviationDays.abs(),
+              ),
+            ),
         ],
       ),
       trailing: Switch(

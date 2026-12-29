@@ -11,16 +11,15 @@ void main() async {
   TestWidgetsFlutterBinding.ensureInitialized();
   const asyncLoadingValue = AsyncLoading<Locations>();
   const testLocation = Location(
-      key: 'location_Bethlehem_Ephrath_Judah',
-      refs: '7; 15 E8; 17 E9; 18; 19 D10; 29 D10');
+    key: 'location_Bethlehem_Ephrath_Judah',
+    refs: '7; 15 E8; 17 E9; 18; 19 D10; 29 D10',
+  );
   final deepCollectionEquals = const DeepCollectionEquality().equals;
 
   test('Stays on AsyncLoading before init', () async {
     final tester = await getAsyncNotifierTester(locationsProvider);
 
-    verify(
-      () => tester.listener(null, asyncLoadingValue),
-    );
+    verify(() => tester.listener(null, asyncLoadingValue));
     verifyNoMoreInteractions(tester.listener);
   });
 
@@ -31,9 +30,12 @@ void main() async {
 
     expect(result.locations.length, greaterThanOrEqualTo(634));
     expect(
-        deepCollectionEquals(
-            result.locations['Bethlehem (Ephrath) [Judah]'], testLocation),
-        true);
+      deepCollectionEquals(
+        result.locations['Bethlehem (Ephrath) [Judah]'],
+        testLocation,
+      ),
+      true,
+    );
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Locations>(result)),

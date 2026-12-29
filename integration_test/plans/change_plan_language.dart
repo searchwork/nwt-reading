@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,8 +25,10 @@ void testChangePlanLanguage() {
     await tester.tap(find.byKey(const Key('language')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-        find.byKey(Key('language-$firstBibleLanguageKey')), -500.0,
-        scrollable: find.byType(Scrollable).last);
+      find.byKey(Key('language-$firstBibleLanguageKey')),
+      -500.0,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('language-$firstBibleLanguageKey')));
     await tester.pumpAndSettle();

@@ -6,12 +6,13 @@ void main() {
   test('Stays on isLoading before init', () async {
     final incompleteNotifierProvider =
         AsyncNotifierProvider<IncompleteNotifier<int>, int>(
-            IncompleteNotifier.new);
+          IncompleteNotifier.new,
+        );
     final container = ProviderContainer();
     final result = await Future.any([
       Future.value(container.read(incompleteNotifierProvider.future)),
       // ignore: inference_failure_on_instance_creation
-      Future.delayed(const Duration(seconds: 1))
+      Future.delayed(const Duration(seconds: 1)),
     ]);
 
     expect(result, null);
@@ -25,7 +26,8 @@ void main() {
     const testValue = 'test';
     final incompleteNotifierProvider =
         AsyncNotifierProvider<IncompleteNotifier<String>, String>(
-            IncompleteNotifier.new);
+          IncompleteNotifier.new,
+        );
     final container = ProviderContainer();
     container.read(incompleteNotifierProvider.notifier).init(testValue);
     final state = await container.read(incompleteNotifierProvider.future);

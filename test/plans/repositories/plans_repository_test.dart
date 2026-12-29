@@ -22,22 +22,24 @@ void main() async {
     final result = tester.container.read(plansProvider);
 
     expect(deepCollectionEquals(result.plans, emptyPlans.plans), true);
-    verifyInOrder([
-      () => tester.listener(null, result),
-    ]);
+    verifyInOrder([() => tester.listener(null, result)]);
     verifyNoMoreInteractions(tester.listener);
   });
 
   test('Imports legacy settings', () async {
     for (var testLegacyExport in testLegacyExports) {
-      final tester =
-          await getNotifierTester(plansProvider, testLegacyExport.preferences);
+      final tester = await getNotifierTester(
+        plansProvider,
+        testLegacyExport.preferences,
+      );
       final initialPlans = tester.container.read(plansProvider);
       tester.container.read(plansRepositoryProvider).load();
       final result = tester.container.read(plansProvider);
 
-      expect(deepCollectionEquals(result.plans, testLegacyExport.plans.plans),
-          true);
+      expect(
+        deepCollectionEquals(result.plans, testLegacyExport.plans.plans),
+        true,
+      );
       verifyInOrder([
         () => tester.listener(null, initialPlans),
         if (result.plans.isNotEmpty)

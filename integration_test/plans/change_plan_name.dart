@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/base/presentation/plan.dart';
@@ -20,29 +20,35 @@ void testChangePlanName() {
     await SystemChannels.textInput.invokeMethod('TextInput.hide');
 
     Plan plan = providerContainer.read(plansProvider).plans.first;
-    BuildContext buildContext =
-        tester.firstElement(find.byKey(const Key('plan-name')));
+    BuildContext buildContext = tester.firstElement(
+      find.byKey(const Key('plan-name')),
+    );
     expect(
-        (tester.firstWidget(find.byKey(const Key('plan-name')))
-                as TextFormField)
-            .controller
-            ?.text,
-        getPlanName(buildContext, plan));
+      (tester.firstWidget(
+        find.byKey(const Key('plan-name')),
+      ) as TextFormField).controller?.text,
+      getPlanName(buildContext, plan),
+    );
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byType(SegmentedButton<ScheduleDuration>),
-            matching: find.byType(Text))
-        .last);
+            matching: find.byType(Text),
+          )
+          .last,
+    );
     await tester.pumpAndSettle();
 
     expect(
-        (tester.firstWidget(find.byKey(const Key('plan-name')))
-                as TextFormField)
-            .controller
-            ?.text,
-        getPlanName(buildContext,
-            providerContainer.read(planEditProviderFamily(plan.id))));
+      (tester.firstWidget(
+        find.byKey(const Key('plan-name')),
+      ) as TextFormField).controller?.text,
+      getPlanName(
+        buildContext,
+        providerContainer.read(planEditProviderFamily(plan.id)),
+      ),
+    );
 
     await tester.enterText(find.byKey(const Key('plan-name')), 'Test 😃');
     await tester.pumpAndSettle();

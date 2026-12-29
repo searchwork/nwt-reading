@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/presentation/plan.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
@@ -25,54 +25,66 @@ class PlanCard extends ConsumerWidget {
       ScheduleType.written: Icons.edit_note,
     };
 
-    buildNameTitle() => Row(children: [
-          Icon(
-            planTypeIcons[plan.scheduleKey.type],
-            color: Theme.of(context).colorScheme.surface,
-            size: 56,
-            shadows: [
-              Shadow(
-                  offset: Offset(-1, -1),
-                  color: Theme.of(context).colorScheme.primary,
-                  blurRadius: 2),
-              Shadow(
-                  offset: Offset(1, 1),
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  blurRadius: 2)
-            ],
-          ),
-          Text(
-            getPlanName(context, plan),
-            style: Theme.of(context)
-                .textTheme
-                .headlineMedium
-                ?.copyWith(color: Theme.of(context).colorScheme.secondary),
-          )
-        ]);
+    buildNameTitle() => Row(
+      children: [
+        Icon(
+          planTypeIcons[plan.scheduleKey.type],
+          color: Theme.of(context).colorScheme.surface,
+          size: 56,
+          shadows: [
+            Shadow(
+              offset: Offset(-1, -1),
+              color: Theme.of(context).colorScheme.primary,
+              blurRadius: 2,
+            ),
+            Shadow(
+              offset: Offset(1, 1),
+              color: Theme.of(context).colorScheme.onPrimary,
+              blurRadius: 2,
+            ),
+          ],
+        ),
+        Text(
+          getPlanName(context, plan),
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.secondary),
+        ),
+      ],
+    );
 
     buildYearText() => Text(
-          plan.lastDate == null
-              ? ''
-              : MaterialLocalizations.of(context).formatYear(plan.lastDate!),
-          style: TextStyle(
-              fontSize: 80, color: Theme.of(context).colorScheme.primary),
-        );
+      plan.lastDate == null
+          ? ''
+          : MaterialLocalizations.of(context).formatYear(plan.lastDate!),
+      style: TextStyle(
+        fontSize: 80,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+    );
 
     buildRemainingDaysStatus() => isFinished
         ? Icon(Icons.verified, color: Colors.green, size: 72)
-        : Stack(alignment: Alignment.center, children: [
-            Text(
-                style:
-                    TextStyle(color: Theme.of(context).colorScheme.secondary),
+        : Stack(
+            alignment: Alignment.center,
+            children: [
+              Text(
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
                 remainingDays == null
                     ? ''
-                    : context.loc.plansPageCardRemainingDays(remainingDays)),
-            SizedBox(
+                    : context.loc.plansPageCardRemainingDays(remainingDays),
+              ),
+              SizedBox(
                 width: 60,
                 height: 60,
-                child:
-                    CircularProgressIndicator(strokeWidth: 6, value: progress)),
-          ]);
+                child: CircularProgressIndicator(
+                  strokeWidth: 6,
+                  value: progress,
+                ),
+              ),
+            ],
+          );
 
     final card = Card(
       key: Key('plan-$planId'),
@@ -86,16 +98,21 @@ class PlanCard extends ConsumerWidget {
     );
 
     return GestureDetector(
-        onTap: () {
-          Navigator.restorablePushNamed(context, SchedulePage.routeName,
-              arguments: planId);
-        },
-        child: deviationDays == 0 || isFinished
-            ? card
-            : Badge(
-                key: Key('badge-$planId'),
-                label: Text('${deviationDays.abs()}'),
-                backgroundColor: deviationDays > 0 ? Colors.green : Colors.red,
-                child: card));
+      onTap: () {
+        Navigator.restorablePushNamed(
+          context,
+          SchedulePage.routeName,
+          arguments: planId,
+        );
+      },
+      child: deviationDays == 0 || isFinished
+          ? card
+          : Badge(
+              key: Key('badge-$planId'),
+              label: Text('${deviationDays.abs()}'),
+              backgroundColor: deviationDays > 0 ? Colors.green : Colors.red,
+              child: card,
+            ),
+    );
   }
 }

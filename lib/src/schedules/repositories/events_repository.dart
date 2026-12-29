@@ -4,8 +4,9 @@ import 'package:nwt_reading/src/schedules/entities/events.dart';
 import 'package:nwt_reading/src/schedules/repositories/events_deserializer.dart';
 
 final eventsRepositoryProvider = Provider<EventsRepository>(
-    (ref) => EventsRepository(ref),
-    name: 'eventsRepositoryProvider');
+  (ref) => EventsRepository(ref),
+  name: 'eventsRepositoryProvider',
+);
 
 class EventsRepository {
   EventsRepository(this.ref) {

@@ -1,24 +1,30 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/entities/incomplete_notifier.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 final settingsProvider = AsyncNotifierProvider<SettingsNotifier, Settings>(
-    SettingsNotifier.new,
-    name: 'settingsProvider');
+  SettingsNotifier.new,
+  name: 'settingsProvider',
+);
 
 class SettingsNotifier extends IncompleteNotifier<Settings> {
   Future<void> updateSettings({
     ThemeMode? themeMode,
     String? seenWhatsNewVersion,
   }) async {
-    state = AsyncValue.data(state.asData?.value == null
-        ? Settings(
-            themeMode: themeMode ?? ThemeMode.system,
-            seenWhatsNewVersion: seenWhatsNewVersion)
-        : state.asData!.value.copyWith(
-            themeMode: themeMode, seenWhatsNewVersion: seenWhatsNewVersion));
+    state = AsyncValue.data(
+      state.asData?.value == null
+          ? Settings(
+              themeMode: themeMode ?? ThemeMode.system,
+              seenWhatsNewVersion: seenWhatsNewVersion,
+            )
+          : state.asData!.value.copyWith(
+              themeMode: themeMode,
+              seenWhatsNewVersion: seenWhatsNewVersion,
+            ),
+    );
   }
 
   void updateThemeMode(ThemeMode themeMode) =>
@@ -50,18 +56,12 @@ class SettingsNotifier extends IncompleteNotifier<Settings> {
 
 @immutable
 class Settings extends Equatable {
-  const Settings({
-    required this.themeMode,
-    this.seenWhatsNewVersion,
-  });
+  const Settings({required this.themeMode, this.seenWhatsNewVersion});
 
   final ThemeMode themeMode;
   final String? seenWhatsNewVersion;
 
-  Settings copyWith({
-    ThemeMode? themeMode,
-    String? seenWhatsNewVersion,
-  }) =>
+  Settings copyWith({ThemeMode? themeMode, String? seenWhatsNewVersion}) =>
       Settings(
         themeMode: themeMode ?? this.themeMode,
         seenWhatsNewVersion: seenWhatsNewVersion ?? this.seenWhatsNewVersion,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/schedules/entities/events.dart';
@@ -18,9 +18,10 @@ class EventWidget extends ConsumerWidget {
       TextSpan(
         children: <TextSpan>[
           TextSpan(
-              text:
-                  '${event.prefix != null ? '${context.loc.schedulePageEventPrefixTerm(event.prefix!)} ' : ''}${event.year}',
-              style: const TextStyle(fontWeight: FontWeight.bold)),
+            text:
+                '${event.prefix != null ? '${context.loc.schedulePageEventPrefixTerm(event.prefix!)} ' : ''}${event.year}',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
           TextSpan(
             text:
                 ' ${context.loc.schedulePageEventCommonEraTerm(event.isCE.toString())} ${context.loc.getEvent(localizationKey)}',

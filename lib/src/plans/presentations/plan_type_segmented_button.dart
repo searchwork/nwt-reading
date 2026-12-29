@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/localization/app_localizations_getter.dart';
 import 'package:nwt_reading/src/plans/stories/plan_edit_story.dart';
@@ -23,17 +23,20 @@ class PlanTypeSegmentedButton extends ConsumerWidget {
             showSelectedIcon: false,
             segments: <ButtonSegment<ScheduleType>>[
               ButtonSegment<ScheduleType>(
-                  value: ScheduleType.chronological,
-                  label: Text(context.loc.planEditPageChronologicalLabel),
-                  icon: Icon(Icons.hourglass_empty)),
+                value: ScheduleType.chronological,
+                label: Text(context.loc.planEditPageChronologicalLabel),
+                icon: Icon(Icons.hourglass_empty),
+              ),
               ButtonSegment<ScheduleType>(
-                  value: ScheduleType.canonical,
-                  label: Text(context.loc.planEditPageCanonicalLabel),
-                  icon: Icon(Icons.menu_book)),
+                value: ScheduleType.canonical,
+                label: Text(context.loc.planEditPageCanonicalLabel),
+                icon: Icon(Icons.menu_book),
+              ),
               ButtonSegment<ScheduleType>(
-                  value: ScheduleType.written,
-                  label: Text(context.loc.planEditPageAsWrittenLabel),
-                  icon: Icon(Icons.edit_note)),
+                value: ScheduleType.written,
+                label: Text(context.loc.planEditPageAsWrittenLabel),
+                icon: Icon(Icons.edit_note),
+              ),
             ],
             selected: {plan.scheduleKey.type},
             onSelectionChanged: (Set<ScheduleType> newSelection) {

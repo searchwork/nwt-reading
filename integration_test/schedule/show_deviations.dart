@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/presentations/plan_card.dart';
@@ -19,10 +19,7 @@ void testShowDeviations() {
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(find.byKey(const Key('target-day')), findsNothing);
 
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-81')),
-      500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-81')), 500.0);
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsNothing);
@@ -30,11 +27,14 @@ void testShowDeviations() {
     expect(find.byKey(const Key('current-day')), findsNothing);
     expect(find.byKey(const Key('target-day')), findsNothing);
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-82')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-toggle-read')));
     await tester.pumpAndSettle();
@@ -44,11 +44,14 @@ void testShowDeviations() {
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(find.byKey(const Key('target-day')), findsNothing);
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-82')),
-            matching: find.byType(IconButton))
-        .at(1));
+            matching: find.byType(IconButton),
+          )
+          .at(1),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsNothing);
@@ -59,17 +62,22 @@ void testShowDeviations() {
 
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(
-        (tester.firstWidget(find.byKey(const Key('current-day'))) as Divider)
-            .color,
-        Colors.green);
+      (tester.firstWidget(
+        find.byKey(const Key('current-day')),
+      ) as Divider).color,
+      Colors.green,
+    );
 
     await tester.scrollUntilVisible(find.byKey(const Key('day-81')), -50.0);
     await tester.pumpAndSettle();
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-82')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsNothing);
@@ -77,83 +85,102 @@ void testShowDeviations() {
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(find.byKey(const Key('target-day')), findsNothing);
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-81')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '1');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.red);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '1',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.red,
+    );
     expect(find.byType(Divider), findsNWidgets(2));
     expect(find.byKey(const Key('target-day')), findsOneWidget);
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(
-        (tester.firstWidget(find.byKey(const Key('current-day'))) as Divider)
-            .color,
-        Colors.red);
-
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-82')),
-      50.0,
+      (tester.firstWidget(
+        find.byKey(const Key('current-day')),
+      ) as Divider).color,
+      Colors.red,
     );
+
+    await tester.scrollUntilVisible(find.byKey(const Key('day-82')), 50.0);
     await tester.pumpAndSettle();
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-83')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '1');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.green);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '1',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.green,
+    );
     expect(find.byKey(const Key('target-day')), findsOneWidget);
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(
-        (tester.firstWidget(find.byKey(const Key('current-day'))) as Divider)
-            .color,
-        Colors.green);
-
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-89')),
-      500.0,
+      (tester.firstWidget(
+        find.byKey(const Key('current-day')),
+      ) as Divider).color,
+      Colors.green,
     );
+
+    await tester.scrollUntilVisible(find.byKey(const Key('day-89')), 500.0);
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '1');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.green);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '1',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.green,
+    );
     expect(find.byType(Divider), findsNothing);
     expect(find.byKey(const Key('current-day')), findsNothing);
     expect(find.byKey(const Key('target-day')), findsNothing);
 
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-90')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-toggle-read')));
     await tester.pumpAndSettle();
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '7');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.green);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '7',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.green,
+    );
     expect(find.byType(Divider), findsOneWidget);
     expect(find.byKey(const Key('current-day')), findsOneWidget);
     expect(find.byKey(const Key('target-day')), findsNothing);
@@ -163,10 +190,13 @@ void testShowDeviations() {
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '7');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.green);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '7',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.green,
+    );
 
     await tester.tap(find.byType(PlanCard).first);
     await tester.pumpAndSettle();
@@ -185,10 +215,13 @@ void testShowDeviations() {
 
     expect(find.byType(Badge), findsOneWidget);
     expect(
-        ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
-        '7');
-    expect((tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
-        Colors.green);
+      ((tester.firstWidget(find.byType(Badge)) as Badge).label as Text).data,
+      '7',
+    );
+    expect(
+      (tester.firstWidget(find.byType(Badge)) as Badge).backgroundColor,
+      Colors.green,
+    );
 
     await tester.tap(find.byIcon(Icons.edit));
     await tester.pumpAndSettle();

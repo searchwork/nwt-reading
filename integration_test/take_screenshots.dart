@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,17 +15,21 @@ import 'settled_tester.dart';
 // https://medium.com/@mregnauld/generate-screenshots-for-a-flutter-app-with-golden-testing-and-upload-them-to-the-stores-1-2-45f8df777aef.
 
 Future<ProviderContainer> getDefaultProviderContainer(
-        WidgetTester tester) async =>
-    SettledTester(tester, sharedPreferences: {
-      ...testPlansPreferences,
-      ...await getWhatsNewSeenPreference()
-    }).providerContainer;
+  WidgetTester tester,
+) async => SettledTester(
+  tester,
+  sharedPreferences: {
+    ...testPlansPreferences,
+    ...await getWhatsNewSeenPreference(),
+  },
+).providerContainer;
 
 final os = Platform.operatingSystem;
 
-Future<void> takeScreenshot(
-    {required IntegrationTestWidgetsFlutterBinding binding,
-    required String filename}) async {
+Future<void> takeScreenshot({
+  required IntegrationTestWidgetsFlutterBinding binding,
+  required String filename,
+}) async {
   // await binding
   //     .takeScreenshot('assets/store_presence/screenshots/$os-$filename.png');
   await Future<void>.delayed(Duration(seconds: isMacOS ? 5 : 3));
@@ -46,23 +50,20 @@ void main() async {
     await getDefaultProviderContainer(tester);
     await tester.tap(find.byType(PlanCard).first);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-33')),
-      -500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-33')), -500.0);
     await tester.pumpAndSettle();
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-34')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-toggle-read')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-70')),
-      500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-70')), 500.0);
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -83,9 +84,10 @@ void main() async {
   });
 
   testWidgets('Take the new plan screenshot', (tester) async {
-    await SettledTester(tester,
-            sharedPreferences: await getWhatsNewSeenPreference())
-        .providerContainer;
+    await SettledTester(
+      tester,
+      sharedPreferences: await getWhatsNewSeenPreference(),
+    ).providerContainer;
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await SystemChannels.textInput.invokeMethod('TextInput.hide');

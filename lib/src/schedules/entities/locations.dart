@@ -1,12 +1,13 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/base/entities/incomplete_notifier.dart';
 
 final locationsProvider =
     AsyncNotifierProvider<IncompleteNotifier<Locations>, Locations>(
-        IncompleteNotifier.new,
-        name: 'locationsProvider');
+      IncompleteNotifier.new,
+      name: 'locationsProvider',
+    );
 
 @immutable
 class Locations {

@@ -13,24 +13,23 @@ void main() async {
   const asyncLoadingValue = AsyncLoading<Schedules>();
   const testSections = [
     Section(
-        bookIndex: 58,
-        chapter: 1,
-        endChapter: 3,
-        ref: '1-3',
-        startIndex: 59001001,
-        endIndex: 59003018,
-        url: '59001001-59003018',
-        events: [],
-        locations: ['Gehenna (Hinnom)'])
+      bookIndex: 58,
+      chapter: 1,
+      endChapter: 3,
+      ref: '1-3',
+      startIndex: 59001001,
+      endIndex: 59003018,
+      url: '59001001-59003018',
+      events: [],
+      locations: ['Gehenna (Hinnom)'],
+    ),
   ];
   final deepCollectionEquals = const DeepCollectionEquality().equals;
 
   test('Stays on AsyncLoading before init', () async {
     final tester = await getAsyncNotifierTester(schedulesProvider);
 
-    verify(
-      () => tester.listener(null, asyncLoadingValue),
-    );
+    verify(() => tester.listener(null, asyncLoadingValue));
     verifyNoMoreInteractions(tester.listener);
   });
 
@@ -41,16 +40,19 @@ void main() async {
 
     expect(result.schedules.length, greaterThanOrEqualTo(3));
     expect(
-        deepCollectionEquals(
-            result
-                .schedules[const ScheduleKey(
-                    type: ScheduleType.chronological,
-                    duration: ScheduleDuration.y1,
-                    version: '1.0')]
-                ?.days[320]
-                .sections,
-            testSections),
-        true);
+      deepCollectionEquals(
+        result
+            .schedules[const ScheduleKey(
+              type: ScheduleType.chronological,
+              duration: ScheduleDuration.y1,
+              version: '1.0',
+            )]
+            ?.days[320]
+            .sections,
+        testSections,
+      ),
+      true,
+    );
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Schedules>(result)),

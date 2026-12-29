@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nwt_reading/src/plans/entities/plan.dart';
 import 'package:nwt_reading/src/schedules/entities/schedule.dart';
@@ -8,8 +8,10 @@ import 'package:collection/collection.dart';
 
 const _uuid = Uuid();
 
-final plansProvider = NotifierProvider<PlansNotifier, Plans>(PlansNotifier.new,
-    name: 'plansProvider');
+final plansProvider = NotifierProvider<PlansNotifier, Plans>(
+  PlansNotifier.new,
+  name: 'plansProvider',
+);
 
 class PlansNotifier extends Notifier<Plans> {
   @override
@@ -23,17 +25,19 @@ class PlansNotifier extends Notifier<Plans> {
 
   Plan getNewPlan(String planId) {
     const scheduleKey = ScheduleKey(
-        type: ScheduleType.chronological,
-        duration: ScheduleDuration.y1,
-        version: '1.0');
+      type: ScheduleType.chronological,
+      duration: ScheduleDuration.y1,
+      version: '1.0',
+    );
 
     return Plan(
-        id: planId,
-        scheduleKey: scheduleKey,
-        bookmark: const Bookmark(dayIndex: 0, sectionIndex: -1),
-        withTargetDate: true,
-        showEvents: true,
-        showLocations: true);
+      id: planId,
+      scheduleKey: scheduleKey,
+      bookmark: const Bookmark(dayIndex: 0, sectionIndex: -1),
+      withTargetDate: true,
+      showEvents: true,
+      showLocations: true,
+    );
   }
 
   void addPlan(Plan plan) {

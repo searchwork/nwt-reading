@@ -28,7 +28,7 @@ jobs:
 
   deploy-windows:
     name: Deploy to Microsoft Store
-    runs-on: windows-2022
+    runs-on: windows-latest
     if: github.event.base_ref == 'refs/heads/main'
 
     steps:

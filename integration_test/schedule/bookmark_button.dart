@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nwt_reading/src/plans/presentations/plan_card.dart';
 
@@ -9,23 +9,20 @@ void testBookmarkButton() {
     await getDefaultProviderContainer(tester);
     await tester.tap(find.byType(PlanCard).first);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-33')),
-      -500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-33')), -500.0);
     await tester.pumpAndSettle();
-    await tester.tap(find
-        .descendant(
+    await tester.tap(
+      find
+          .descendant(
             of: find.byKey(const Key('day-34')),
-            matching: find.byType(IconButton))
-        .first);
+            matching: find.byType(IconButton),
+          )
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-toggle-read')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('day-70')),
-      500.0,
-    );
+    await tester.scrollUntilVisible(find.byKey(const Key('day-70')), 500.0);
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.check_circle), findsNothing);

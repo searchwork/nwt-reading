@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -16,9 +16,7 @@ void main() async {
   test('Stays on AsyncLoading before init', () async {
     final tester = await getAsyncNotifierTester(settingsProvider);
 
-    verify(
-      () => tester.listener(null, asyncLoadingValue),
-    );
+    verify(() => tester.listener(null, asyncLoadingValue));
     verifyNoMoreInteractions(tester.listener);
   });
 
@@ -38,13 +36,15 @@ void main() async {
   test('Resolves to Shared Preferences', () async {
     final tester = await getAsyncNotifierTester(settingsProvider, {
       themeModePreferenceKey: ThemeMode.dark.index,
-      seenWhatsNewVersionPreferenceKey: '1.0'
+      seenWhatsNewVersionPreferenceKey: '1.0',
     });
     tester.container.read(settingsRepositoryProvider);
     final result = await tester.container.read(settingsProvider.future);
 
-    expect(result,
-        Settings(themeMode: ThemeMode.dark, seenWhatsNewVersion: '1.0'));
+    expect(
+      result,
+      Settings(themeMode: ThemeMode.dark, seenWhatsNewVersion: '1.0'),
+    );
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Settings>(result)),
@@ -56,7 +56,7 @@ void main() async {
     final tester = await getAsyncNotifierTester(settingsProvider);
     tester.container.read(settingsRepositoryProvider);
     List<Settings> results = [
-      await tester.container.read(settingsProvider.future)
+      await tester.container.read(settingsProvider.future),
     ];
     for (var themeMode in ThemeMode.values) {
       tester.container
@@ -67,18 +67,25 @@ void main() async {
 
     expect(results, [
       Settings(themeMode: ThemeMode.system),
-      ...ThemeMode.values
-          .map<Settings>((themeMode) => Settings(themeMode: themeMode))
+      ...ThemeMode.values.map<Settings>(
+        (themeMode) => Settings(themeMode: themeMode),
+      ),
     ]);
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Settings>(results[0])),
       () => tester.listener(
-          AsyncData<Settings>(results[0]), AsyncData<Settings>(results[1])),
+        AsyncData<Settings>(results[0]),
+        AsyncData<Settings>(results[1]),
+      ),
       () => tester.listener(
-          AsyncData<Settings>(results[1]), AsyncData<Settings>(results[2])),
+        AsyncData<Settings>(results[1]),
+        AsyncData<Settings>(results[2]),
+      ),
       () => tester.listener(
-          AsyncData<Settings>(results[2]), AsyncData<Settings>(results[3])),
+        AsyncData<Settings>(results[2]),
+        AsyncData<Settings>(results[3]),
+      ),
     ]);
     verifyNoMoreInteractions(tester.listener);
   });
@@ -87,7 +94,7 @@ void main() async {
     final tester = await getAsyncNotifierTester(settingsProvider);
     tester.container.read(settingsRepositoryProvider);
     List<Settings> results = [
-      await tester.container.read(settingsProvider.future)
+      await tester.container.read(settingsProvider.future),
     ];
     tester.container
         .read(settingsProvider.notifier)
@@ -107,9 +114,13 @@ void main() async {
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Settings>(results[0])),
       () => tester.listener(
-          AsyncData<Settings>(results[0]), AsyncData<Settings>(results[1])),
+        AsyncData<Settings>(results[0]),
+        AsyncData<Settings>(results[1]),
+      ),
       () => tester.listener(
-          AsyncData<Settings>(results[1]), AsyncData<Settings>(results[2])),
+        AsyncData<Settings>(results[1]),
+        AsyncData<Settings>(results[2]),
+      ),
     ]);
     verifyNoMoreInteractions(tester.listener);
   });
@@ -118,28 +129,40 @@ void main() async {
     final tester = await getAsyncNotifierTester(settingsProvider);
     tester.container.read(settingsRepositoryProvider);
     List<Settings> results = [
-      await tester.container.read(settingsProvider.future)
+      await tester.container.read(settingsProvider.future),
     ];
     for (var themeMode in ThemeMode.values) {
-      tester.container.read(settingsProvider.notifier).updateSettings(
-          themeMode: themeMode, seenWhatsNewVersion: themeMode.name);
+      tester.container
+          .read(settingsProvider.notifier)
+          .updateSettings(
+            themeMode: themeMode,
+            seenWhatsNewVersion: themeMode.name,
+          );
       results.add(await tester.container.read(settingsProvider.future));
     }
 
     expect(results, [
       Settings(themeMode: ThemeMode.system),
-      ...ThemeMode.values.map<Settings>((themeMode) =>
-          Settings(themeMode: themeMode, seenWhatsNewVersion: themeMode.name))
+      ...ThemeMode.values.map<Settings>(
+        (themeMode) =>
+            Settings(themeMode: themeMode, seenWhatsNewVersion: themeMode.name),
+      ),
     ]);
     verifyInOrder([
       () => tester.listener(null, asyncLoadingValue),
       () => tester.listener(asyncLoadingValue, AsyncData<Settings>(results[0])),
       () => tester.listener(
-          AsyncData<Settings>(results[0]), AsyncData<Settings>(results[1])),
+        AsyncData<Settings>(results[0]),
+        AsyncData<Settings>(results[1]),
+      ),
       () => tester.listener(
-          AsyncData<Settings>(results[1]), AsyncData<Settings>(results[2])),
+        AsyncData<Settings>(results[1]),
+        AsyncData<Settings>(results[2]),
+      ),
       () => tester.listener(
-          AsyncData<Settings>(results[2]), AsyncData<Settings>(results[3])),
+        AsyncData<Settings>(results[2]),
+        AsyncData<Settings>(results[3]),
+      ),
     ]);
     verifyNoMoreInteractions(tester.listener);
   });
@@ -149,13 +172,19 @@ void main() async {
     tester.container.read(settingsRepositoryProvider);
 
     for (var themeMode in ThemeMode.values) {
-      await tester.container.read(settingsProvider.notifier).updateSettings(
-          themeMode: themeMode, seenWhatsNewVersion: themeMode.name);
-      final sharedPreferences =
-          tester.container.read(sharedPreferencesRepositoryProvider);
+      await tester.container
+          .read(settingsProvider.notifier)
+          .updateSettings(
+            themeMode: themeMode,
+            seenWhatsNewVersion: themeMode.name,
+          );
+      final sharedPreferences = tester.container.read(
+        sharedPreferencesRepositoryProvider,
+      );
       final actualThemeIndex = sharedPreferences.getInt(themeModePreferenceKey);
-      final actualSeenWhatsNewVersion =
-          sharedPreferences.getString(seenWhatsNewVersionPreferenceKey);
+      final actualSeenWhatsNewVersion = sharedPreferences.getString(
+        seenWhatsNewVersionPreferenceKey,
+      );
 
       expect(ThemeMode.values[actualThemeIndex!], themeMode);
       expect(actualSeenWhatsNewVersion, themeMode.name);
