@@ -13,6 +13,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate commit messages
+        if: github.event_name == 'pull_request'
+        run: |
+          for sha in $(git rev-list "origin/${{ github.base_ref }}..HEAD"); do
+            tmp=$(mktemp)
+            git log -1 --format=%B "$sha" > "$tmp"
+            ./.githooks/commit-msg "$tmp"
+            rm -f "$tmp"
+          done
       - uses: DavidAnson/markdownlint-cli2-action@v19
         with:
           globs: |
