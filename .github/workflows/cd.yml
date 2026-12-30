@@ -63,6 +63,9 @@ jobs:
     name: Deploy to Google Play
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || (startsWith(github.ref, 'refs/tags/v') && github.event.base_ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v4
@@ -93,10 +96,17 @@ jobs:
       - name: Build Android App Bundle
         run: flutter build appbundle --release --build-number=$((1000000 + GITHUB_RUN_NUMBER))
 
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
       - name: Upload to Google Play
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}
           packageName: org.searchwork.nwtreading
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: ${{ startsWith(github.ref, 'refs/tags/v') && 'production' || 'internal' }}
