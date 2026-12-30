@@ -24,11 +24,19 @@ Configure the following secrets in GitHub (**Settings → Secrets and variables 
 
 ### Android (Google Play)
 
+Repository secrets (**Settings → Secrets and variables → Actions → Secrets**):
+
 | Secret Name | Format | Purpose |
 | --- | --- | --- |
 | `ANDROID_STORE_KEY_PROPERTIES` | Raw text (`.properties`) | Written to `android/key.properties` to configure Gradle release signing (`storePassword`, `keyPassword`, `keyAlias`, `storeFile`). |
 | `GOOGLE_PLAYSTORE_JKS_BASE64` | Base64 (single line) | Decoded to `android/GooglePlaystore.jks`, the release/upload keystore used to sign the `.aab`. |
-| `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Raw text (JSON) | Google Cloud service account key passed to `r0adkll/upload-google-play` to upload the `.aab` to Google Play. |
+
+Repository variables (**Settings → Secrets and variables → Actions → Variables**):
+
+| Variable Name | Format | Purpose |
+| --- | --- | --- |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | Resource name | Full Workload Identity Provider resource name (`projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/<POOL_ID>/providers/<PROVIDER_ID>`) used by `google-github-actions/auth`. |
+| `GCP_SERVICE_ACCOUNT` | Email | Google Cloud service account email impersonated via Workload Identity Federation to upload the `.aab` to Google Play. |
 
 Example structure for `ANDROID_STORE_KEY_PROPERTIES`:
 
@@ -73,15 +81,15 @@ Existing tag-only deployment jobs use the following secrets:
 
 1. **Create a service account in Google Cloud**
    - Open Google Cloud Console and select (or create) the project linked to your Google Play Developer account.
-   - Enable the **Google Play Android Developer API** (**APIs & Services → Library**).
+   - Enable the **Google Play Android Developer API** and **IAM Service Account Credentials API** (**APIs & Services → Library**).
    - Navigate to **IAM & Admin → Service Accounts** and click **Create Service Account**.
-   - Give it a descriptive name (for example, `google-play-ci`) and complete creation.
+   - Give it a descriptive name (for example, `github-play-deploy`) and complete creation without creating a JSON key.
 
-2. **Export the JSON key**
-   - Open the newly created service account and go to the **Keys** tab.
-   - Click **Add Key → Create new key**, choose **JSON**, and download the key file.
-   - Store the raw file contents in the `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` GitHub Secret.
-   - Copy the service account email address for the next step.
+2. **Configure Workload Identity Federation (keyless)**
+   - Navigate to **IAM & Admin → Workload Identity Federation** and create a pool (for example, `github-actions`) with an OIDC provider for GitHub (`https://token.actions.githubusercontent.com`).
+   - Map `google.subject=assertion.sub` and `attribute.repository=assertion.repository`, and restrict the attribute condition to `searchwork/nwt-reading` (or your allowed repositories).
+   - Grant the pool principal for `attribute.repository/searchwork/nwt-reading` the **Workload Identity User** role (`roles/iam.workloadIdentityUser`) on the service account.
+   - Save the provider resource name as `GCP_WORKLOAD_IDENTITY_PROVIDER` and the service account email as `GCP_SERVICE_ACCOUNT` in GitHub Actions Repository Variables.
 
 3. **Grant API access in Google Play Console**
    - Open **Google Play Console → Users and permissions**.
